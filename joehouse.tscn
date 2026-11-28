@@ -25,6 +25,7 @@ shader_parameter/light0_color = Color(1, 0.45490196, 0, 1)
 shader_parameter/light1_color = Color(1, 0.45490196, 0, 1)
 shader_parameter/light2_color = Color(1, 0.45490196, 0, 1)
 shader_parameter/light3_color = Color(1, 0.45490196, 0, 1)
+shader_parameter/top_color = Color(1, 0.45490196, 0, 1)
 
 [sub_resource type="VolumetricCloudMaterial4D" id="VolumetricCloudMaterial4D_bbiut"]
 
@@ -191,7 +192,7 @@ tonemap_exposure = 1.12
 basis = Projection(0.035111755, 0, -0.18406227, -0.9822872, 0.34042102, 0.7301, 0.5844579, -0.09734817, -0.83932406, 0.5195191, -0.16010962, 0, -0.42239302, -0.4439077, 0.77388304, -0.16010962)
 light_color = Color(1, 0.85882354, 0.7019608, 1)
 light_energy = 2.6
-angular_radius_radians = 0.019198621771937627
+angular_radius_radians = 0.01919862177193762
 
 [node name="OmniLight4D" type="OmniLight4D" parent="."]
 position = Vector4(-57.90103, 78.62504, -16.79532, 0)
