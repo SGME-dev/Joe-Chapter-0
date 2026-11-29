@@ -1,10 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://cinvsxe632rxu"]
+[gd_scene load_steps=3 format=3 uid="uid://cinvsxe632rxu"]
 
 [ext_resource type="ArrayWireMesh4D" path="res://4d-text/0.tres" id="1_66cdq"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_h5kbe"]
+albedo_color = Color(0.49803922, 1, 0, 1)
 
 [node name="A" type="Node4D"]
 basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="."]
 basis = Projection(-1.7484555e-07, 0, -4, 0, 0, 4, 0, 0, 4, 0, -1.7484555e-07, 0, 0, 0, 0, 4)
+material_override = SubResource("WireMaterial4D_h5kbe")
 mesh = ExtResource("1_66cdq")

@@ -13,7 +13,6 @@ material = SubResource("WireMaterial4D_slexr")
 [node name="Node4D" type="Node4D"]
 script = ExtResource("1_03irn")
 mesh_to_split = ExtResource("1_184so")
-run_split = true
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="."]
 mesh = ExtResource("3_058l2")
