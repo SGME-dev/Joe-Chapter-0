@@ -1,0 +1,36 @@
+[gd_scene load_steps=9 format=3 uid="uid://bdsiworwckhkb"]
+
+[ext_resource type="ArrayPolyMesh4D" uid="uid://ckk2w4lx3rt8w" path="res://parts_left_arm_poly.tres" id="1_8impu"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://dyfvyyvd3tqib" path="res://parts_left_torso_poly.tres" id="2_62jvj"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://ctns72jobmfxp" path="res://parts_right_torso_poly.tres" id="3_r4hfa"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://dabp1jj318fj7" path="res://parts_right_head_poly.tres" id="4_scpdg"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://7ywva30xdpx0" path="res://parts_left_head_poly.tres" id="5_h7qyv"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://bkamh6cfrnqif" path="res://parts_right_leg_poly.tres" id="6_xmipi"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://dg7xw5o1cfqca" path="res://parts_left_leg_poly.tres" id="7_ywa6h"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://cay6eompgw52p" path="res://parts_right_arm_poly.tres" id="8_18vxs"]
+
+[node name="Node4D" type="Node4D"]
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="."]
+mesh = ExtResource("1_8impu")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="."]
+mesh = ExtResource("2_62jvj")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="."]
+mesh = ExtResource("3_r4hfa")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="."]
+mesh = ExtResource("4_scpdg")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="."]
+mesh = ExtResource("5_h7qyv")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="."]
+mesh = ExtResource("6_xmipi")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="."]
+mesh = ExtResource("7_ywa6h")
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="."]
+mesh = ExtResource("8_18vxs")

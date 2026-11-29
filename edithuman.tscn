@@ -1,48 +1,60 @@
 [gd_scene load_steps=6 format=3 uid="uid://dvokar2jxroo6"]
 
 [ext_resource type="Script" uid="uid://cm00kib1ys8w" path="res://human.gd" id="1_slexr"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://0s1ryn0bro3l" path="res://human_left_leg.tres" id="3_8j76q"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://b1dgvcpcdv2se" path="res://human_right_leg.tres" id="4_mkexj"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://djxv8hkdl66i" path="res://human_left_arm.tres" id="5_lhu00"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://btltqrvdk5vtx" path="res://human_right_arm.tres" id="6_lj8py"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://dg7xw5o1cfqca" path="res://parts_left_leg_poly.tres" id="3_8j76q"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://bkamh6cfrnqif" path="res://parts_right_leg_poly.tres" id="4_8j76q"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://ckk2w4lx3rt8w" path="res://parts_left_arm_poly.tres" id="5_mkexj"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://cay6eompgw52p" path="res://parts_right_arm_poly.tres" id="6_lhu00"]
 
 [node name="Node4D" type="Node4D"]
 script = ExtResource("1_slexr")
-mesh_to_split = ExtResource("3_8j76q")
-output_prefix = "human_left_leg_"
+mesh_to_split = ExtResource("5_mkexj")
+output_prefix = "left_"
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="."]
-mesh = ExtResource("3_8j76q")
+mesh = ExtResource("5_mkexj")
 
 [node name="MeshInstance4D2" type="MeshInstance4D" parent="."]
-mesh = ExtResource("4_mkexj")
+mesh = ExtResource("6_lhu00")
 
 [node name="MeshInstance4D3" type="MeshInstance4D" parent="."]
-mesh = ExtResource("5_lhu00")
+mesh = ExtResource("3_8j76q")
 
 [node name="MeshInstance4D4" type="MeshInstance4D" parent="."]
-mesh = ExtResource("6_lj8py")
+mesh = ExtResource("4_8j76q")
 
-[node name="Marker4D" type="Marker4D" parent="."]
+[node name="Marker4D" type="Node4D" parent="."]
+position = Vector4(26.30017, 0, 17.78312, 0)
 
-[node name="Marker4D4" type="Marker4D" parent="."]
+[node name="Marker4D4" type="Node4D" parent="."]
+position = Vector4(-23.877384, 0, -13.670675, 0)
 
-[node name="Marker4D2" type="Marker4D" parent="."]
+[node name="Marker4D2" type="Node4D" parent="."]
+position = Vector4(22.573727, 0, 35.22554, 0)
 
-[node name="Marker4D11" type="Marker4D" parent="."]
+[node name="Marker4D11" type="Node4D" parent="."]
+position = Vector4(-24.997, 0, 8.874802, 0)
 
-[node name="Marker4D3" type="Marker4D" parent="."]
+[node name="Marker4D3" type="Node4D" parent="."]
+position = Vector4(-34.285465, 0, 73.258606, 0)
 
-[node name="Marker4D12" type="Marker4D" parent="."]
+[node name="Marker4D12" type="Node4D" parent="."]
+position = Vector4(22.0967, 0, 30.60913, 0)
 
-[node name="Marker4D5" type="Marker4D" parent="."]
+[node name="Marker4D5" type="Node4D" parent="."]
+position = Vector4(46.38634, 0, 74.51623, 0)
 
-[node name="Marker4D6" type="Marker4D" parent="."]
+[node name="Marker4D6" type="Node4D" parent="."]
+position = Vector4(-41.6006, 0, 99.36191, 0)
 
-[node name="Marker4D9" type="Marker4D" parent="."]
+[node name="Marker4D9" type="Node4D" parent="."]
+position = Vector4(41.188087, 0, 90.88392, 0)
 
-[node name="Marker4D7" type="Marker4D" parent="."]
+[node name="Marker4D7" type="Node4D" parent="."]
+position = Vector4(-39.299984, 0, 120.6976, 0)
 
-[node name="Marker4D10" type="Marker4D" parent="."]
+[node name="Marker4D10" type="Node4D" parent="."]
+position = Vector4(36.944458, 0, 112.49407, 0)
 
-[node name="Marker4D8" type="Marker4D" parent="."]
+[node name="Marker4D8" type="Node4D" parent="."]
+position = Vector4(-41.204494, 0, 158.80367, 0)

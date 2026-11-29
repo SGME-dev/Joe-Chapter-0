@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://yf7wgvmvedob"]
+[gd_scene load_steps=5 format=3 uid="uid://yf7wgvmvedob"]
 
 [ext_resource type="Script" uid="uid://b80121nyw7uge" path="res://edithumanz.gd" id="1_03irn"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://0s1ryn0bro3l" path="res://human_left_leg.tres" id="1_184so"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://3vivwuxcx3vw" path="res://human.tres" id="3_058l2"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://6l18yntegbfm" path="res://human_poly (2).off" id="3_058l2"]
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_slexr"]
 albedo_color = Color(0, 1, 1, 1)
@@ -12,7 +11,8 @@ material = SubResource("WireMaterial4D_slexr")
 
 [node name="Node4D" type="Node4D"]
 script = ExtResource("1_03irn")
-mesh_to_split = ExtResource("1_184so")
+mesh_to_split = ExtResource("3_058l2")
+output_prefix = "parts_"
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="."]
 mesh = ExtResource("3_058l2")
@@ -57,22 +57,38 @@ position = Vector4(-6.6255484, 0, 170.63469, 0)
 basis = Projection(12.266562, 0, 0, 0, 0, 0.99999976, 0, 0, 0, 0, 24.538363, 0, 0, 0, 0, 0.99999976)
 mesh = SubResource("BoxWireMesh4D_184so")
 
-[node name="Marker4D" type="Marker4D" parent="."]
+[node name="Marker4D" type="Node4D" parent="."]
+position = Vector4(27.990263, 0, 0, 0)
 
-[node name="Marker4D2" type="Marker4D" parent="."]
+[node name="Marker4D2" type="Node4D" parent="."]
+position = Vector4(-18.69082, 0, 82.86524, 0)
 
-[node name="Marker4D4" type="Marker4D" parent="."]
+[node name="Marker4D4" type="Node4D" parent="."]
+position = Vector4(20.937828, 0, 158.30762, 0)
 
-[node name="Marker4D5" type="Marker4D" parent="."]
+[node name="Marker4D11" type="Node4D" parent="."]
+position = Vector4(20.980782, 0, 151.82907, 0)
 
-[node name="Marker4D6" type="Marker4D" parent="."]
+[node name="Marker4D12" type="Node4D" parent="."]
+position = Vector4(-22.079569, 0, 154.86719, 0)
 
-[node name="Marker4D7" type="Marker4D" parent="."]
+[node name="Marker4D5" type="Node4D" parent="."]
+position = Vector4(-19.670816, 0, 158.89008, 0)
 
-[node name="Marker4D8" type="Marker4D" parent="."]
+[node name="Marker4D6" type="Node4D" parent="."]
+position = Vector4(-41.961266, 0, 69.694534, 0)
 
-[node name="Marker4D9" type="Marker4D" parent="."]
+[node name="Marker4D7" type="Node4D" parent="."]
+position = Vector4(40.446507, 0, 71.47595, 0)
 
-[node name="Marker4D10" type="Marker4D" parent="."]
+[node name="Marker4D8" type="Node4D" parent="."]
+position = Vector4(-0.86132336, 0, 153.87418, 0)
 
-[node name="Marker4D3" type="Marker4D" parent="."]
+[node name="Marker4D9" type="Node4D" parent="."]
+position = Vector4(-14.020129, 0, 190.93953, 0)
+
+[node name="Marker4D10" type="Node4D" parent="."]
+position = Vector4(16.810368, 0, 186.31009, 0)
+
+[node name="Marker4D3" type="Node4D" parent="."]
+position = Vector4(-29.72858, 0, 0, 0)

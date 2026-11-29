@@ -39,6 +39,15 @@ Too many cells: meshes over --max-cells are rebuilt more coarsely (hyperspheres
 and tori on a regular grid, other convex shapes from a subset of their points).
 Rebuilt meshes don't keep the file's colours.
 
+Wireframes (.tres): a godot-4d ArrayWireMesh4D that draws a closed triangle
+mesh, flat in W (for example a 3D model), can be converted too:
+    python convert_off.py human.tres                  # writes human_poly.off
+    python convert_off.py human.tres --thickness 40   # size along W
+The triangles are recovered from the edges, and the solid is extruded along W.
+The default thickness is the model's smallest width. Where the surface passes
+through or touches itself, a few points are moved slightly, because the inside
+can't be filled otherwise. Needs numpy and scipy.
+
 Normals are pointed out of the solid, worked out from how the cells connect, so
 this works with or without holes. --keep-orientation keeps the file's own.
 """
@@ -46,6 +55,7 @@ this works with or without holes. --keep-orientation keeps the file's own.
 import argparse
 import itertools
 import math
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -60,6 +70,7 @@ DEFAULT_NAMES = (
     "torisphere.off",
 )
 OPTIONAL_NAMES = {"sphereinder.off", "spherinder.off"}  # only one is expected
+EXTRA_NAMES = ("human.tres",)  # converted too if present in a folder
 HOLED_NAME_PARTS = ("torus", "tori", "tiger")  # never replace these with a hull
 DEFAULT_MAX_CELLS = 2000
 TORUS_KINDS = ("torisphere", "spheritorus", "ditorus", "tiger")
@@ -776,6 +787,476 @@ def reduce_cells(mesh, max_cells, holed, rounding):
 
 
 # --------------------------------------------------------------------------
+# Wireframe .tres files: recover the surface, fill it, extrude it along W
+# --------------------------------------------------------------------------
+def read_tres_wire(path):
+    """Return (vertices, edges) from a godot-4d ArrayWireMesh4D text resource."""
+    text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    kind = re.search(r'\[gd_resource[^\]]*?type="([^"]+)"', text)
+    if not kind or kind[1] != "ArrayWireMesh4D":
+        raise OffError(
+            f"only ArrayWireMesh4D .tres files are supported, this one is "
+            f"{kind[1] if kind else 'not a Godot text resource'}"
+        )
+
+    def array(names, packed):
+        found = re.search(rf"^(?:{names}) = {packed}\(([^)]*)\)", text, re.MULTILINE)
+        if not found or not found[1].strip():
+            raise OffError(f"the file has no {names.split('|')[0]} list")
+        try:
+            return [float(t) for t in found[1].split(",")]
+        except ValueError as error:
+            raise OffError(f"could not parse the file ({error})") from None
+
+    numbers = array("vertex_positions|vertices", "PackedVector4Array")
+    ends = [int(x) for x in array("edge_indices", "PackedInt32Array")]
+    if len(numbers) % 4 or len(ends) % 2 or not all(math.isfinite(x) for x in numbers):
+        raise OffError("the vertex or edge list is damaged")
+    vertices = [numbers[i : i + 4] for i in range(0, len(numbers), 4)]
+    if not all(0 <= i < len(vertices) for i in ends):
+        raise OffError("an edge refers to a vertex that doesn't exist")
+    return vertices, list(zip(ends[::2], ends[1::2]))
+
+
+def triangles_from_edges(edges):
+    """The faces of a closed triangle mesh, given only its edges. Outward is not set."""
+    near = {}
+    for a, b in edges:
+        if a != b:
+            near.setdefault(a, set()).add(b)
+            near.setdefault(b, set()).add(a)
+    triangles = sorted({tuple(sorted((a, b, c)))
+                        for a in near for b in near[a] for c in near[a] & near[b]})
+    uses = Counter(e for t in triangles for e in loop_edges(t))
+    wrong = sum(uses[(a, b)] != 2 for a in near for b in near[a] if a < b)
+    if not triangles or wrong:
+        raise OffError(
+            f"the edges don't describe a closed triangle mesh ({wrong} edges don't border "
+            "exactly two triangles), so the faces can't be recovered"
+        )
+    return triangles
+
+
+def outward_triangles(np, pts, triangles):
+    """Wind every triangle anticlockwise as seen from outside."""
+    signs, groups = propagate_triangles(triangles)
+    if len(groups) != 1:
+        raise OffError("the mesh is in separate pieces, which isn't supported")
+    wound = [t if signs[i] > 0 else (t[0], t[2], t[1]) for i, t in enumerate(triangles)]
+    corners = pts[np.array(wound)] - pts.mean(axis=0)
+    if np.linalg.det(corners).sum() < 0:
+        wound = [(a, c, b) for a, b, c in wound]
+    return wound
+
+
+def propagate_triangles(triangles):
+    crossings = {}
+    for i, (a, b, c) in enumerate(triangles):
+        for u, v in ((a, b), (b, c), (c, a)):
+            crossings.setdefault((min(u, v), max(u, v)), []).append((i, 1 if u < v else -1))
+    links = {i: [] for i in range(len(triangles))}
+    for (i, way_i), (j, way_j) in crossings.values():
+        links[i].append((j, -way_i * way_j))
+        links[j].append((i, -way_i * way_j))
+    return propagate(links)
+
+
+def crossings(np, pts, tris, first, second):
+    """How many edges of the triangles `first` pierce the triangles `second`."""
+    total = 0
+    for start in range(0, len(first), 128):
+        a_tri, b_tri = tris[first[start : start + 128]], tris[second]
+        corner = pts[b_tri[:, 0]][None]
+        e1 = pts[b_tri[:, 1]][None] - corner
+        e2 = pts[b_tri[:, 2]][None] - corner
+        shared = (a_tri[:, None, :, None] == b_tri[None, :, None, :]).sum((-1, -2))
+        for k in range(3):
+            a, b = a_tri[:, k], a_tri[:, (k + 1) % 3]
+            origin = pts[a][:, None]
+            way = pts[b][:, None] - origin
+            h = np.cross(way, e2)
+            det = (e1 * h).sum(-1)
+            ok = np.abs(det) > 1e-12 * np.linalg.norm(way, axis=-1) * np.linalg.norm(
+                np.cross(e1, e2), axis=-1)
+            det = np.where(ok, det, 1.0)
+            from_corner = origin - corner
+            u = (from_corner * h).sum(-1) / det
+            q = np.cross(from_corner, e1)
+            v = (way * q).sum(-1) / det
+            t = (e2 * q).sum(-1) / det
+            hit = ok & (t > 1e-7) & (t < 1 - 1e-7) & (u > -1e-7) & (v > -1e-7) & (u + v < 1 + 1e-7)
+            hit &= ~((a[:, None, None] == b_tri[None]).any(-1) | (b[:, None, None] == b_tri[None]).any(-1))
+            total += int((hit & (shared < 2)).sum())
+    return total
+
+
+def separate_surface(np, pts, triangles, seed=0):
+    """Move a few points slightly until the surface neither crosses nor touches itself.
+
+    Returns (points, {vertex: distance moved})."""
+    tris = np.array(triangles)
+    every = np.arange(len(tris))
+    size = float(np.ptp(pts, axis=0).max())
+    close = 0.001 * size
+
+    def touching(points, vertex):
+        """Other points sitting (almost) on top of this one."""
+        return int((np.linalg.norm(points - points[vertex], axis=1) < close).sum()) - 1
+
+    def problems(points):
+        return (crossings(np, points, tris, every, every)
+                + sum(touching(points, v) for v in range(len(points))))
+
+    left = problems(pts)
+    if not left:
+        return pts, {}
+    original, pts = pts, pts.copy()
+    rng = np.random.default_rng(seed)
+    for step in (0.0015, 0.003, 0.006, 0.009, 0.012, 0.016, 0.022, 0.03):
+        improved = True
+        while left and improved:
+            improved = False
+            for vertex in sorted({int(v) for v in tris.ravel()}):
+                mine = every[(tris == vertex).any(axis=1)]
+                others = np.setdiff1d(every, mine)
+
+                def local(points):
+                    return (crossings(np, points, tris, mine, every)
+                            + crossings(np, points, tris, others, mine)
+                            + touching(points, vertex))
+
+                best = local(pts)
+                if not best:
+                    continue
+                for way in rng.normal(size=(60, 3)):
+                    trial = pts.copy()
+                    trial[vertex] += way / np.linalg.norm(way) * step * size
+                    count = local(trial)
+                    if count < best:
+                        pts, improved = trial, True
+                        left = problems(pts)
+                        break
+                if not left:
+                    break
+        if not left:
+            moved = np.linalg.norm(pts - original, axis=1)
+            return pts, {int(i): float(moved[i]) for i in np.nonzero(moved)[0]}
+    raise OffError("the surface passes through itself too deeply to repair automatically; "
+                   "fix the overlapping parts in the model")
+
+
+def fill_solid(np, linprog, surface_points, triangles, jitter):
+    """Cut the inside of a closed triangle surface into tetrahedra.
+
+    Works inwards from the surface, taking one tetrahedron at a time off the
+    remaining space, and adds interior points where it gets stuck.
+    Returns (points, tetrahedra), or None if this attempt didn't finish."""
+    points = [list(map(float, p)) for p in surface_points]
+    size = float(np.ptp(surface_points, axis=0).max())
+    front = {frozenset(t): tuple(t) for t in triangles}  # boundary of what is left
+    tets = []
+    corner_sets = list(itertools.combinations(range(4), 3))
+    edge_pairs = list(itertools.combinations(range(4), 2))
+
+    def quality(tet):
+        """Signed smallest height over longest edge (0 = flat)."""
+        volume = np.dot(np.cross(tet[1] - tet[0], tet[2] - tet[0]), tet[3] - tet[0])
+        edge = max(np.linalg.norm(tet[i] - tet[j]) for i, j in edge_pairs)
+        area = max(np.linalg.norm(np.cross(tet[j] - tet[i], tet[k] - tet[i]))
+                   for i, j, k in corner_sets)
+        return volume / (area * edge) if area * edge else 0.0
+
+    def tet_faces(a, b, c, d):
+        # (a, b, c) faces out of the remaining space, d lies inside it
+        return [(a, b, c), (a, d, b), (b, d, c), (c, d, a)]
+
+    def intersects(tet, tris):
+        """Separating axis test: does any triangle enter the (slightly shrunk) tetrahedron?"""
+        s = tet.mean(0) + (tet - tet.mean(0)) * (1 - 1e-6)
+        near = (tris.min(1) <= s.max(0)).all(1) & (tris.max(1) >= s.min(0)).all(1)
+        t = tris[near]
+        if not len(t):
+            return False
+        n = len(t)
+        edges = np.array([s[j] - s[i] for i, j in edge_pairs])
+        normals = np.array([np.cross(s[j] - s[i], s[k] - s[i]) for i, j, k in corner_sets])
+        sides = np.stack([t[:, 1] - t[:, 0], t[:, 2] - t[:, 1], t[:, 0] - t[:, 2]], 1)
+        axes = np.concatenate([
+            np.broadcast_to(normals, (n, 4, 3)),
+            np.cross(sides[:, 0], sides[:, 1])[:, None],
+            np.cross(edges[None, :, None, :], sides[:, None, :, :]).reshape(n, 18, 3),
+        ], 1)
+        length = np.linalg.norm(axes, axis=2, keepdims=True)
+        axes = axes / np.maximum(length, 1e-30)
+        a = np.einsum("nka,ia->nki", axes, s)
+        b = np.einsum("nka,nia->nki", axes, t)
+        gap = 1e-9 * size
+        apart = ((a.max(2) < b.min(2) + gap) | (b.max(2) < a.min(2) + gap)) & (length[..., 0] > 1e-12)
+        return bool((~apart.any(1)).any())
+
+    def usable(face, d, pts, tris, on_front):
+        """The faces of tetrahedron face+d if it can be removed, else None."""
+        a, b, c = face
+        tet = pts[[a, b, c, d]]
+        if -quality(tet) < 3e-4:
+            return None
+        sides = tet_faces(a, b, c, d)
+        for g in sides[1:]:
+            old = front.get(frozenset(g))
+            if old and old not in (g, g[1:] + g[:1], g[2:] + g[:2]):
+                return None  # the tetrahedron is on the wrong side of that face
+        others = on_front[~np.isin(on_front, (a, b, c, d))]
+        if len(others):
+            weights = np.linalg.solve((tet[1:] - tet[0]).T, (pts[others] - tet[0]).T).T
+            weights = np.column_stack([1 - weights.sum(1), weights])
+            if (weights.min(1) > -1e-7).any():
+                return None  # another point is inside it or on it
+        if intersects(tet, tris):
+            return None
+        for g in sides[1:]:  # a new face may not overlap a boundary face in its plane
+            if frozenset(g) in front:
+                continue
+            o = pts[list(g)]
+            normal = np.cross(o[1] - o[0], o[2] - o[0])
+            normal /= np.linalg.norm(normal)
+            for u in tris[(np.abs((tris - o[0]) @ normal) < 1e-7 * size).all(1)]:
+                apart = False
+                for first, second in ((o, u), (u, o)):
+                    for k in range(3):
+                        axis = np.cross(normal, first[(k + 1) % 3] - first[k])
+                        axis /= np.linalg.norm(axis) or 1.0
+                        p, q = first @ axis, second @ axis
+                        if p.max() <= q.min() + 1e-7 * size or q.max() <= p.min() + 1e-7 * size:
+                            apart = True
+                if not apart:
+                    return None
+        return sides
+
+    def remove(sides):
+        tets.append((*sides[0], sides[1][1]))
+        for g in sides:
+            if front.pop(frozenset(g), None) is None:
+                front[frozenset(g)] = (g[0], g[2], g[1])
+
+    def close_pocket(pts, tris):
+        """If a separate piece of the front can all be seen from one point, finish it."""
+        owners = {}
+        for key, g in front.items():
+            for edge in loop_edges(g):
+                owners.setdefault(edge, []).append(key)
+        seen = set()
+        for start in list(front):
+            if start in seen:
+                continue
+            seen.add(start)
+            piece = [start]
+            for key in piece:
+                for edge in loop_edges(front[key]):
+                    for other in owners[edge]:
+                        if other not in seen:
+                            seen.add(other)
+                            piece.append(other)
+            if len(piece) > 120:
+                continue
+            faces = [front[key] for key in piece]
+            way = Counter()
+            for g in faces:
+                for a, b in zip(g, g[1:] + g[:1]):
+                    way[(min(a, b), max(a, b))] += 1 if a < b else -1
+            if any(way.values()):
+                continue
+            o = pts[np.array(faces)]
+            normals = np.cross(o[:, 1] - o[:, 0], o[:, 2] - o[:, 0])
+            normals /= np.linalg.norm(normals, axis=1)[:, None]
+            found = linprog(  # the point deepest behind every face
+                [0, 0, 0, -1], A_ub=np.column_stack([normals, np.ones(len(normals))]),
+                b_ub=(normals * o[:, 0]).sum(1), bounds=[(None, None)] * 3 + [(None, size)])
+            if found.status or found.x[3] < 1e-4 * size:
+                continue
+            extended = np.vstack([pts, found.x[:3]])
+            new = [(*g, len(points)) for g in faces]
+            if any(-quality(extended[list(t)]) < 3e-4 or intersects(extended[list(t)], tris)
+                   for t in new):
+                continue
+            points.append([float(x) for x in found.x[:3]])
+            for key in piece:
+                del front[key]
+            tets.extend(new)
+            return True
+        return False
+
+    limit = 4 * len(triangles) + 100
+    allowed = len(triangles) // 8 + 20  # added points; more means this attempt is lost
+    while front:
+        if len(tets) > limit or len(points) - len(surface_points) > allowed:
+            return None
+        pts = np.array(points)
+        boundary = np.array(list(front.values()))
+        tris = pts[boundary]
+        if close_pocket(pts, tris):
+            continue
+        on_front = np.unique(boundary)
+
+        across = {}
+        for g in front.values():
+            for k in range(3):
+                edge = (min(g[k], g[k - 1]), max(g[k], g[k - 1]))
+                across.setdefault(edge, set()).update(g)
+        options = {}
+        for g in front.values():
+            for edge in loop_edges(g):
+                for d in sorted(across[edge] - set(g)):
+                    options.setdefault(frozenset((*g, d)), (g, d))
+
+        def rank(option):
+            face, d = option
+            q = quality(pts[[*face, d]])
+            closed = sum(frozenset(g) in front for g in tet_faces(*face, d))
+            bonus = 1 if -q > 0.03 else -1 if -q < 0.005 else 0
+            return (-(closed + bonus), q * (1 + jitter.random() * jitter.spread))
+
+        chosen = None
+        for face, d in sorted(options.values(), key=rank):
+            chosen = usable(face, d, pts, tris, on_front)
+            if chosen:
+                break
+        if not chosen:  # reach further, then add a point just inside a face
+            areas = np.linalg.norm(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]), axis=1)
+            by_size = [tuple(int(x) for x in boundary[i]) for i in np.argsort(-areas, kind="stable")]
+            for face in by_size:
+                middle = pts[list(face)].mean(0)
+                for d in sorted(set(on_front.tolist()) - set(face),
+                                key=lambda d: np.linalg.norm(pts[d] - middle))[:12]:
+                    chosen = usable(face, d, pts, tris, on_front)
+                    if chosen:
+                        break
+                if chosen:
+                    break
+        if not chosen:
+            for face in by_size:
+                a, b, c = pts[list(face)]
+                normal = np.cross(b - a, c - a)
+                area = np.linalg.norm(normal)
+                for depth in (0.6, 0.3, 0.12, 0.05, 0.02, 0.008):
+                    inner = (a + b + c) / 3 - normal / area * depth * math.sqrt(area)
+                    chosen = usable(face, len(points), np.vstack([pts, inner]), tris, on_front)
+                    if chosen:
+                        points.append([float(x) for x in inner])
+                        break
+                if chosen:
+                    break
+        if not chosen:
+            return None
+        remove(chosen)
+    return points, tets
+
+
+def extrude(points, triangles, tets, w, thickness):
+    """Closed 4D surface of (solid) x (W interval): two filled ends and a prism per triangle."""
+    n = len(points)
+    vertices = [[*p, w + side * thickness / 2] for side in (-1, 1) for p in points]
+    faces, lookup, cells = [], {}, []
+
+    def face(loop):
+        key = frozenset(loop)
+        if key not in lookup:
+            lookup[key] = len(faces)
+            faces.append(list(loop))
+        return lookup[key]
+
+    for layer in (0, n):
+        for tet in tets:
+            cells.append([face([layer + i for i in tri]) for tri in itertools.combinations(tet, 3)])
+    for tri in triangles:
+        cell = [face(list(tri)), face([n + i for i in tri])]
+        cell += [face([a, b, n + b, n + a]) for a, b in zip(tri, tri[1:] + tri[:1])]
+        cells.append(cell)
+    return vertices, faces, cells
+
+
+class Jitter:
+    """Tie breaking for retries; the first attempt uses none."""
+
+    def __init__(self, attempt):
+        import random
+
+        self.spread = 0.35 * attempt
+        self.random = random.Random(attempt).random
+
+
+def convert_tres(source, thickness=None, max_cells=DEFAULT_MAX_CELLS):
+    try:
+        import numpy as np
+        from scipy.optimize import linprog
+    except ImportError:
+        raise OffError("converting a .tres file needs numpy and scipy: "
+                       "pip install numpy scipy") from None
+    vertices, edges = read_tres_wire(source)
+    if len(vertices) < 4:
+        raise OffError("the mesh has too few vertices to be a solid")
+    size = shape_size(vertices)
+    w = [v[3] for v in vertices]
+    if max(w) - min(w) > EPS * size:
+        raise OffError("the wireframe already extends along W; only wireframes that are flat "
+                       "in W (3D models) are supported")
+    w = (max(w) + min(w)) / 2
+    triangles = triangles_from_edges(edges)
+    used = sorted({i for t in triangles for i in t})
+    used.sort(key=lambda i: vertices[i])  # same result whatever order the file uses
+    index = {old: new for new, old in enumerate(used)}
+    pts = np.array([vertices[i][:3] for i in used], dtype=float)
+    triangles = sorted(tuple(sorted(index[i] for i in t)) for t in triangles)
+    widths = np.ptp(pts, axis=0)
+    if widths.min() <= EPS * size:
+        raise OffError("the model is flat in 3D, so there is no inside to extrude")
+    if thickness is None:
+        thickness = float(widths.min())
+
+    print(f"      {source.name}: filling a {len(triangles)} triangle model, "
+          "this can take a minute...", flush=True)
+    wound = outward_triangles(np, pts, triangles)
+    filled = None
+    # A different repair or tie break gets round the places where filling gets stuck.
+    for seed, attempt in itertools.product(range(4), range(2)):
+        if attempt == 0:
+            repaired, moved = separate_surface(np, pts, wound, seed)
+            triangles = outward_triangles(np, repaired, triangles)
+        filled = fill_solid(np, linprog, repaired, triangles, Jitter(attempt))
+        if filled:
+            break
+    if not filled:
+        raise OffError("couldn't fill the inside of this model with tetrahedra, so nothing "
+                       "was written")
+    pts, (points, tets) = repaired, filled
+
+    wanted = abs(float(np.linalg.det(pts[np.array(triangles)]).sum())) / 6
+    p = np.array(points)[np.array(tets)]
+    got = float(np.abs(np.linalg.det(p[:, 1:] - p[:, :1])).sum()) / 6
+    if abs(got - wanted) > 1e-6 * wanted:
+        raise OffError(f"the filled volume ({got:.6g}) doesn't match the model ({wanted:.6g}), "
+                       "so nothing was written")
+
+    vertices, faces, cells = extrude(points, triangles, tets, w, thickness)
+    vertices, faces, cells, face_colours, cell_colours = clean(
+        vertices, faces, cells, [None] * len(faces), [None] * len(cells))
+    if len(cells) != 2 * len(tets) + len(triangles):
+        raise OffError("some cells came out flat, so nothing was written; try another --thickness")
+    orient(vertices, faces, cells, False)
+    target = source.with_name(source.stem + "_poly.off")
+    n_edges = write_off(target, vertices, faces, cells, face_colours, cell_colours)
+    print(f"OK    {source.name} -> {target.name}: {len(vertices)} vertices, "
+          f"{len(faces)} faces, {n_edges} edges, {len(cells)} cells")
+    print(f"      recovered {len(triangles)} triangles from the wireframe and extruded the solid "
+          f"{thickness:.4g} units along W")
+    if moved:
+        print(f"      moved {len(moved)} points (at most {max(moved.values()):.3g} units) where "
+              "the surface passed through or touched itself")
+    if max_cells and len(cells) > max_cells:
+        print(f"      WARNING: {len(cells)} cells is over {max_cells}; wireframe models "
+              "aren't reduced, so simplify the model if Godot is slow")
+
+
+# --------------------------------------------------------------------------
 # Orientation and writing
 # --------------------------------------------------------------------------
 def godot_normal(vertices, face_a, face_b):
@@ -989,7 +1470,8 @@ def convert(source, force_hull=False, keep_orientation=False,
 
 def main():
     parser = argparse.ArgumentParser(description="Make *_poly.off copies for godot-4d PolyMesh4D.")
-    parser.add_argument("paths", nargs="*", type=Path, help="OFF files or folders (default: .)")
+    parser.add_argument("paths", nargs="*", type=Path,
+                        help="OFF or wireframe .tres files, or folders (default: .)")
     parser.add_argument("--hull", action="store_true",
                         help="ignore faces/cells and take the convex hull of the vertices")
     parser.add_argument("--keep-orientation", action="store_true",
@@ -1001,8 +1483,14 @@ def main():
                         help="if a torus file can't be matched, write a standard torus of its size")
     parser.add_argument("--shape", choices=("torisphere", "spheritorus"),
                         help="build this torus for the named files, sized like the torus in each")
+    parser.add_argument("--thickness", type=float, metavar="T",
+                        help="size along W for .tres models (default: the model's smallest width)")
     args = parser.parse_args()
+    if args.thickness is not None and not (0 < args.thickness < math.inf):
+        parser.error("--thickness must be a positive number")
     if args.shape:
+        if any(path.suffix.lower() == ".tres" for path in args.paths):
+            parser.error("--shape is only for .off files")
         if args.hull:
             parser.error("--shape and --hull can't be used together")
         if not args.paths or any(path.is_dir() for path in args.paths):
@@ -1019,6 +1507,7 @@ def main():
                 elif name not in OPTIONAL_NAMES:
                     print(f"SKIP  {path / name}: not found")
                     failed += 1
+            sources += [path / name for name in EXTRA_NAMES if (path / name).is_file()]
             if not any((path / n).is_file() for n in OPTIONAL_NAMES):
                 print(f"SKIP  {path / 'sphereinder.off'}: not found")
                 failed += 1
@@ -1030,8 +1519,11 @@ def main():
             print(f"SKIP  {source.name}: already a _poly file")
             continue
         try:
-            convert(source, args.hull, args.keep_orientation, args.max_cells, args.standard,
-                    args.shape)
+            if source.suffix.lower() == ".tres":
+                convert_tres(source, args.thickness, args.max_cells)
+            else:
+                convert(source, args.hull, args.keep_orientation, args.max_cells,
+                        args.standard, args.shape)
         except (OffError, Unusable, OSError) as error:
             print(f"FAIL  {source}: {error}")
             failed += 1

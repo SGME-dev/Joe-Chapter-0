@@ -1,0 +1,17 @@
+[remap]
+
+importer="godot_4d.off_geometry_format.array_poly_mesh_4d"
+type="ArrayPolyMesh4D"
+uid="uid://6l18yntegbfm"
+path="res://.godot/imported/human_poly (2).off-71b9750397f8478ecbe8876b3120ea49.res"
+
+[deps]
+
+source_file="res://human_poly (2).off"
+dest_files=["res://.godot/imported/human_poly (2).off-71b9750397f8478ecbe8876b3120ea49.res"]
+
+[params]
+
+compute_normals_mode=0
+double_sided=false
+single_convex_volume=false

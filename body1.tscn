@@ -1,34 +1,45 @@
-[gd_scene load_steps=40 format=3 uid="uid://ddgdvrrk26hnr"]
+[gd_scene load_steps=45 format=3 uid="uid://ddgdvrrk26hnr"]
 
-[ext_resource type="ArrayWireMesh4D" uid="uid://chikh33chd4t3" path="res://human_right_armhand.tres" id="1_6uqi0"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://cwwuyfe5gefeu" path="res://human_right_armforearm.tres" id="2_ppyta"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://cd88gkhhdo0vv" path="res://human_right_armupperarm.tres" id="3_ykrsh"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://briwxghq7d2t6" path="res://human_left_armhand.tres" id="4_g14j6"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://dkhxrc5t6u1x2" path="res://human_left_armforearm.tres" id="5_vbegm"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://d0v5nigfsw6ia" path="res://human_left_armupperarm.tres" id="6_ehkex"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bwbmi80qjsrw4" path="res://human_right_leg_foot.tres" id="7_xersf"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://cflsjbllnm17" path="res://human_right_leg_shin.tres" id="8_00tp4"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bkcrmbcg7ob11" path="res://human_right_leg_thigh.tres" id="9_77dp3"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://51rg7tdcksw5" path="res://human_left_leg_foot.tres" id="10_a3se8"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://cwsdnwsewskt8" path="res://human_left_leg_shin.tres" id="11_uty7l"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bcqgd8grg7r28" path="res://human_left_leg_thigh.tres" id="12_45l4g"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://ckyk3y3phviyo" path="res://human_left_torso.tres" id="13_4uo0j"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://b4hx0y56k7qbf" path="res://human_right_torso.tres" id="14_vxl6d"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_armforearm_poly.tres" id="1_eosxp"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_armupperarm_poly.tres" id="2_t4kd1"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_armhand_poly.tres" id="3_3iny3"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_armforearm_poly.tres" id="4_vnn47"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_armupperarm_poly.tres" id="5_mqvse"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_armhand_poly.tres" id="6_fqg8m"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_leg_shin_poly.tres" id="7_eosxp"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_leg_thigh_poly.tres" id="8_t4kd1"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_leg_foot_poly.tres" id="9_3iny3"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_leg_shin_poly.tres" id="10_vnn47"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_leg_thigh_poly.tres" id="11_mqvse"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_leg_foot_poly.tres" id="12_fqg8m"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_head_poly.tres" id="13_eosxp"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_head_poly.tres" id="14_t4kd1"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bkgg4baxxckw0" path="res://hypersphere.off" id="15_eosxp"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://cetdxevbj682p" path="res://human_left_head.tres" id="15_eski5"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://b7wk2jgidxuny" path="res://human_right_head.tres" id="16_pdf00"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_left_torso_poly.tres" id="16_3iny3"]
+[ext_resource type="ArrayPolyMesh4D" path="res://human_right_torso_poly.tres" id="17_vnn47"]
+[ext_resource type="ArrayPolyMesh4D" uid="uid://dyfvyyvd3tqib" path="res://parts_left_torso_poly.tres" id="18_t4kd1"]
 
-[sub_resource type="WireMaterial4D" id="WireMaterial4D_4sh7u"]
-line_thickness = 5.0
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_mqvse"]
 albedo_color = Color(0.39215687, 0.39215687, 0.39215687, 1)
 
-[sub_resource type="WireMaterial4D" id="WireMaterial4D_eosxp"]
-line_thickness = 5.0
-albedo_color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+[sub_resource type="BoxPolyMesh4D" id="BoxPolyMesh4D_t4kd1"]
 
-[sub_resource type="WireMaterial4D" id="WireMaterial4D_t4kd1"]
-line_thickness = 5.0
-albedo_color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_fqg8m"]
+albedo_color = Color(1, 0.5441822, 0.36763588, 1)
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_5pqln"]
+
+[sub_resource type="BoxPolyMesh4D" id="BoxPolyMesh4D_3iny3"]
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_kfw1w"]
+albedo_color = Color(1, 0.5441822, 0.36763588, 1)
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_fyqip"]
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_1vpkb"]
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_a7rti"]
+albedo_color = Color(1, 0.5441822, 0.36763588, 1)
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_mqvse"]
 line_thickness = 5.0
@@ -54,14 +65,6 @@ albedo_color = Color(1, 0.47058824, 0, 1)
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_a7rti"]
 line_thickness = 5.0
 albedo_color = Color(0.288518, 0.28851798, 0.28851798, 1)
-
-[sub_resource type="WireMaterial4D" id="WireMaterial4D_3iny3"]
-line_thickness = 5.0
-albedo_color = Color(0.39215687, 0.39215687, 0.39215687, 1)
-
-[sub_resource type="WireMaterial4D" id="WireMaterial4D_vnn47"]
-line_thickness = 5.0
-albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
 
 [sub_resource type="Animation" id="Animation_6yea2"]
 length = 0.001
@@ -2066,23 +2069,36 @@ basis = Projection(0.99999994, 0, 0, 0, 0, 0.81915194, -0.57357633, 0, 0, 0.5735
 
 [node name="MeshInstance4D2" type="MeshInstance4D" parent="body1/right_arm/forearm"]
 position = Vector4(30.280691, 4.0465598e-06, -105.285194, -2.4366263e-06)
-material_override = SubResource("WireMaterial4D_4sh7u")
-mesh = ExtResource("2_ppyta")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("1_eosxp")
 
 [node name="upperarm" type="Node4D" parent="body1/right_arm"]
 position = Vector4(5.1841164, -7.9186566e-07, 18.115791, -4.5320985e-07)
 
 [node name="MeshInstance4D3" type="MeshInstance4D" parent="body1/right_arm/upperarm"]
 position = Vector4(25.307053, 4.838267e-06, -123.39742, -2.0018167e-06)
-material_override = SubResource("WireMaterial4D_4sh7u")
-mesh = ExtResource("3_ykrsh")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("2_t4kd1")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="body1/right_arm/upperarm"]
+position = Vector4(-3.4822598, 1.127739, -10.354019, -2.2894574e-06)
+basis = Projection(9.396921, 0, -3.4201996, -5.684342e-14, 0, 7.5000014, 2.3841858e-07, 0, 10.260604, -9.536743e-07, 28.19078, -5.684342e-14, -1.0842022e-19, 0, 0, 9.999997e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_t4kd1")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="body1/right_arm/upperarm"]
+position = Vector4(-3.4822598, 1.127739, -10.354019, -2.2894574e-06)
+basis = Projection(-9.396921, -8.34465e-07, 3.4201994, 5.684342e-14, 6.1612917e-07, -7.5000014, -2.3841858e-07, -3.3881318e-21, 10.260604, -9.536743e-07, 28.19078, -5.684342e-14, -1.0842022e-19, 0, 0, 9.999997e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_t4kd1")
 
 [node name="hand" type="Node4D" parent="body1/right_arm"]
 position = Vector4(-4.212143, 8.1611756e-07, -18.670578, 3.6823735e-07)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="body1/right_arm/hand"]
 position = Vector4(34.576504, 3.7783034e-06, -86.43751, -3.0227743e-06)
-mesh = ExtResource("1_6uqi0")
+material_override = SubResource("PolyMaterial4D_fqg8m")
+mesh = ExtResource("3_3iny3")
 
 [node name="left_arm" type="Node4D" parent="body1"]
 position = Vector4(27.531, 10, 90, 0)
@@ -2092,23 +2108,36 @@ basis = Projection(0.99999994, 0, 0, 0, 0, 0.81915194, 0.5735764, 0, 0, -0.57357
 
 [node name="MeshInstance4D5" type="MeshInstance4D" parent="body1/left_arm/forearm"]
 position = Vector4(-30.190071, -1.1912565, -105.81263, 2.39244e-06)
-material_override = SubResource("WireMaterial4D_eosxp")
-mesh = ExtResource("5_vbegm")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("4_vnn47")
 
 [node name="upperarm" type="Node4D" parent="body1/left_arm"]
 position = Vector4(-4.6230545, -7.1525574e-07, 18.115791, 4.0416035e-07)
 
 [node name="MeshInstance4D6" type="MeshInstance4D" parent="body1/left_arm/upperarm"]
 position = Vector4(-25.548687, -0.94158715, -124.497986, 1.9866773e-06)
-material_override = SubResource("WireMaterial4D_eosxp")
-mesh = ExtResource("6_ehkex")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("5_mqvse")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="body1/left_arm/upperarm"]
+position = Vector4(-1.2359467, 3.3171577, 1.0627899, -2.4858384e-06)
+basis = Projection(9.848076, 1.7881393e-07, 1.7364817, 1.7053026e-13, 0.2261527, 7.3860583, -1.2825756, 1.7763568e-15, -5.1303015, 5.209448, 29.095387, -5.684342e-14, 0, 0, 0, 9.999999e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_t4kd1")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="body1/left_arm/upperarm"]
+position = Vector4(-1.2359467, 3.3171577, 1.0627899, -2.4858384e-06)
+basis = Projection(-9.848076, -8.6094605e-07, -1.7364813, 0, -0.22615203, -7.386058, 1.2825756, 0, -5.1303015, 5.209445, 29.095387, 0, 0, 0, 0, 9.999999e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_t4kd1")
 
 [node name="hand" type="Node4D" parent="body1/left_arm"]
 position = Vector4(4.147373, -5.180399, -18.88948, -3.6257484e-07)
 
 [node name="MeshInstance4D4" type="MeshInstance4D" parent="body1/left_arm/hand"]
 position = Vector4(-34.68069, 3.9740458, -86.42927, 2.7850242e-06)
-mesh = ExtResource("4_g14j6")
+material_override = SubResource("PolyMaterial4D_5pqln")
+mesh = ExtResource("6_fqg8m")
 
 [node name="right_leg" type="Node4D" parent="body1"]
 position = Vector4(-12.560411, 6.9257793, 33.52901, 1.098066e-06)
@@ -2119,8 +2148,8 @@ basis = Projection(1, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0
 
 [node name="MeshInstance4D8" type="MeshInstance4D" parent="body1/right_leg/shin"]
 position = Vector4(13.728415, -6.5043945, -20.865433, -1.3798393e-06)
-material_override = SubResource("WireMaterial4D_t4kd1")
-mesh = ExtResource("8_00tp4")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("7_eosxp")
 
 [node name="thigh" type="Node4D" parent="body1/right_leg"]
 position = Vector4(0.928, -20, 5.844, 0)
@@ -2128,15 +2157,34 @@ basis = Projection(1, 0, 0, 0, 0, 0.7071067, -0.7071067, 0, 0, 0.7071067, 0.7071
 
 [node name="MeshInstance4D9" type="MeshInstance4D" parent="body1/right_leg/thigh"]
 position = Vector4(12.888005, -2.5915985, -39.560074, -1.0348998e-06)
-material_override = SubResource("WireMaterial4D_t4kd1")
-mesh = ExtResource("9_77dp3")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("8_t4kd1")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="body1/right_leg/thigh"]
+position = Vector4(0.4035139, -0.3142166, 4.7830334, 5.6529075e-08)
+basis = Projection(9.999998, 0, 0, -1.1368684e-13, 0, 10, -4.7683716e-07, 0, 0, 4.7683716e-07, 10, 0, 5.963112e-19, 0, 0, 1e-05)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_3iny3")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="body1/right_leg/thigh"]
+position = Vector4(0.4035139, -0.41322327, 14.823517, 5.6530098e-08)
+basis = Projection(9.9999895, 0, 0, -4.5474735e-13, 0, 10, -4.7683716e-07, 0, 0, 4.7683716e-07, 10, 0, 9.215718e-19, 0, 0, 9.999992e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_3iny3")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="body1/right_leg/thigh"]
+position = Vector4(0.4035139, -0.47687912, 15.902283, 5.6530325e-08)
+basis = Projection(9.999988, 0, 0, -4.5474735e-13, 0, 10, -4.7683716e-07, 0, 0, 4.7683716e-07, 10, 0, 1.2468325e-18, 0, 0, 9.999992e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_3iny3")
 
 [node name="foot" type="Node4D" parent="body1/right_leg"]
 position = Vector4(-1.7699356, -20, -31.447372, 1.5473267e-07)
 
 [node name="MeshInstance4D7" type="MeshInstance4D" parent="body1/right_leg/foot"]
 position = Vector4(15.289268, -1.4723871, -2.2502763, -1.244825e-06)
-mesh = ExtResource("7_xersf")
+material_override = SubResource("PolyMaterial4D_kfw1w")
+mesh = ExtResource("9_3iny3")
 
 [node name="left_leg" type="Node4D" parent="body1"]
 position = Vector4(14.20536, 6.9257793, 33.52901, -1.241872e-06)
@@ -2146,8 +2194,8 @@ position = Vector4(0, -20, -12.909128, 0)
 
 [node name="MeshInstance4D11" type="MeshInstance4D" parent="body1/left_leg/shin"]
 position = Vector4(-14.198461, -7.3622613, -20.441332, 1.2412689e-06)
-material_override = SubResource("WireMaterial4D_t4kd1")
-mesh = ExtResource("11_uty7l")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("10_vnn47")
 
 [node name="thigh" type="Node4D" parent="body1/left_leg"]
 position = Vector4(-0.412, -20, 5.844, 0)
@@ -2155,15 +2203,34 @@ basis = Projection(1, 0, 0, 0, 0, 0.7071067, -0.7071067, 0, 0, 0.7071067, 0.7071
 
 [node name="MeshInstance4D12" type="MeshInstance4D" parent="body1/left_leg/thigh"]
 position = Vector4(-13.888853, -3.588388, -39.301514, 8.328129e-09)
-material_override = SubResource("WireMaterial4D_t4kd1")
-mesh = ExtResource("12_45l4g")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("11_mqvse")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="body1/left_leg/thigh"]
+position = Vector4(0.4035139, -0.3142166, 4.7830334, 5.6529075e-08)
+basis = Projection(9.999998, 0, 0, -1.1368684e-13, 0, 10, -4.7683716e-07, 0, 0, 4.7683716e-07, 10, 0, 5.963112e-19, 0, 0, 1e-05)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_3iny3")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="body1/left_leg/thigh"]
+position = Vector4(0.4035139, -0.41322327, 14.823517, 5.6530098e-08)
+basis = Projection(9.9999895, 0, 0, -4.5474735e-13, 0, 10, -4.7683716e-07, 0, 0, 4.7683716e-07, 10, 0, 9.215718e-19, 0, 0, 9.999992e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_3iny3")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="body1/left_leg/thigh"]
+position = Vector4(0.4035139, -0.47687912, 15.902283, 5.6530325e-08)
+basis = Projection(9.999988, 0, 0, -4.5474735e-13, 0, 10, -4.7683716e-07, 0, 0, 4.7683716e-07, 10, 0, 1.2468325e-18, 0, 0, 9.999992e-06)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = SubResource("BoxPolyMesh4D_3iny3")
 
 [node name="foot" type="Node4D" parent="body1/left_leg"]
 position = Vector4(2.8313427, -20, -31.447372, -2.4752387e-07)
 
 [node name="MeshInstance4D10" type="MeshInstance4D" parent="body1/left_leg/foot"]
 position = Vector4(-17.177801, -2.4183588, -1.6806496, 1.5017312e-06)
-mesh = ExtResource("10_a3se8")
+material_override = SubResource("PolyMaterial4D_fyqip")
+mesh = ExtResource("12_fqg8m")
 
 [node name="head" type="Node4D" parent="body1"]
 position = Vector4(-0.001440984, 0, 139, 1.2597481e-10)
@@ -2171,11 +2238,13 @@ basis = Projection(0.9999999, 0, 0, 0, 0, 0.9999998, 0, 0, 0, 0, 0.9999998, 0, 0
 
 [node name="MeshInstance4D15" type="MeshInstance4D" parent="body1/head"]
 position = Vector4(-0.22486784, 3.3096766, -174.31778, -2.2688134e-07)
-mesh = ExtResource("15_eski5")
+material_override = SubResource("PolyMaterial4D_1vpkb")
+mesh = ExtResource("13_eosxp")
 
 [node name="MeshInstance4D16" type="MeshInstance4D" parent="body1/head"]
 position = Vector4(3.1239157, 3.3096766, -174.31778, -2.268813e-07)
-mesh = ExtResource("16_pdf00")
+material_override = SubResource("PolyMaterial4D_a7rti")
+mesh = ExtResource("14_t4kd1")
 
 [node name="facial_features" type="Node4D" parent="body1/head"]
 
@@ -2238,13 +2307,19 @@ basis = Projection(0.99999994, 0, 0, 0, 0, 0.9999999, 0, 0, 0, 0, 0.9999999, 0, 
 
 [node name="MeshInstance4D13" type="MeshInstance4D" parent="body1/torso"]
 position = Vector4(0, 6.32935e-06, -166.40814, 0)
-material_override = SubResource("WireMaterial4D_3iny3")
-mesh = ExtResource("13_4uo0j")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("16_3iny3")
 
 [node name="MeshInstance4D14" type="MeshInstance4D" parent="body1/torso"]
 position = Vector4(1.0501304, 6.32935e-06, -166.40814, 1.8623991e-14)
-material_override = SubResource("WireMaterial4D_vnn47")
-mesh = ExtResource("14_vxl6d")
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("17_vnn47")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="body1/torso"]
+position = Vector4(0, 7.312328e-06, -167.28653, 0)
+basis = Projection(0.9999995, 0, 0, -1.4210855e-14, 0, 1, 1.4210855e-14, 0, 0, -1.4210855e-14, 1, 0, 1.4210855e-14, 0, 0, 0.9999995)
+material_override = SubResource("PolyMaterial4D_mqvse")
+mesh = ExtResource("18_t4kd1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
