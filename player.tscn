@@ -65,6 +65,7 @@ offset_bottom = 25.0
 text = "Health: 100"
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="."]
+visible = false
 mesh = SubResource("BoxWireMesh4D_onrkg")
 
 [node name="human" parent="." instance=ExtResource("2_onrkg")]

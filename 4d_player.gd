@@ -261,6 +261,7 @@ func _set_camera_basis_from_angle() -> void :
 		$Camera_Controller/Camera_Target/Camera4D2.rotation = AABB(Vector3.ZERO, Vector3(0, PI * -0.5, 0))
 		$human/body1.visible = false
 		$human/body2.visible = true
+		$MeshInstance4D.visible = true
 		$Camera_Controller/Camera_Target/Camera4D.scale = Vector4(1, 1, 1, 1)
 		$Camera_Controller/Camera_Target/Camera4D2.scale = Vector4(1, 1, 1, 1)
 	else:
@@ -268,6 +269,7 @@ func _set_camera_basis_from_angle() -> void :
 		$Camera_Controller/Camera_Target/Camera4D2.rotation = AABB(Vector3.ZERO, Vector3.ZERO)
 		$human/body1.visible = true
 		$human/body2.visible = false
+		$MeshInstance4D.visible = false
 		$Camera_Controller/Camera_Target/Camera4D.scale = Vector4(2.494, 1, 2.494, 1)
 		$Camera_Controller/Camera_Target/Camera4D2.scale = Vector4(2.494, 1, 2.494, 1)
 
