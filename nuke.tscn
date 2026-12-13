@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://vrvsxc33wqux"]
+
+[ext_resource type="ArrayPolyMesh4D" path="res://nuke_poly.tres" id="1_tceaf"]
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_tceaf"]
+albedo_color = Color(0.17449126, 0.25391972, 0, 1)
+
+[node name="Node4D" type="Node4D"]
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="."]
+material_override = SubResource("PolyMaterial4D_tceaf")
+mesh = ExtResource("1_tceaf")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://4gwba217yvrc"]
+
+[ext_resource type="Script" uid="uid://cm6ko840v6m00" path="res://create.gd" id="1_2gov2"]
+[ext_resource type="Script" uid="uid://chumx1txej84y" path="res://sunset_4d.gd" id="2_ipday"]
+
+[node name="Create" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2gov2")
+
+[node name="Sunset4D" type="Node4D" parent="."]
+script = ExtResource("2_ipday")

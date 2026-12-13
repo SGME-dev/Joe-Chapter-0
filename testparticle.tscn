@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://baggghmj7bmn0"]
+
+[ext_resource type="Script" uid="uid://c6pgfqlcld26k" path="res://particle_system_4d.gd" id="1_lo2aq"]
+
+[node name="Node4D" type="Node4D"]
+
+[node name="ParticleSystem4D" type="Node4D" parent="."]
+script = ExtResource("1_lo2aq")
+explosiveness = 1.0
+emission_shape = 4
+metadata/_custom_type_script = "uid://c6pgfqlcld26k"

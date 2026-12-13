@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://c2xker42jflhk"]
+
+[ext_resource type="Script" uid="uid://defvpnl7tm4ao" path="res://black_hole_sky_material_4d.gd" id="1_76jyq"]
+[ext_resource type="Script" uid="uid://syk1ngiur3pj" path="res://sunset_sky_material_4d.gd" id="2_uo8be"]
+[ext_resource type="Shader" uid="uid://c6pfew5dfya7y" path="res://sunset_sky.gdshader" id="3_h0dxv"]
+
+[sub_resource type="SkyMaterial4D" id="SkyMaterial4D_y4xo0"]
+resource_local_to_scene = false
+resource_name = ""
+shader = ExtResource("3_h0dxv")
+shader_parameter/world_up_direction_4d = Vector4(0, 1, 0, 0)
+shader_parameter/light0_direction_4d = Vector4(0, 0, 1, 0)
+shader_parameter/light0_color = Color(1, 1, 1, 1)
+shader_parameter/light0_energy = 1.0
+shader_parameter/light0_angular_radius_radians = 0.0
+shader_parameter/light0_enabled = false
+shader_parameter/energy_multiplier = 1.0
+shader_parameter/sun_intensity = 20.0
+shader_parameter/disk_brightness = 1.0
+shader_parameter/haze = 1.0
+shader_parameter/ozone = 1.0
+shader_parameter/camera_height_m = 50.0
+shader_parameter/ground_color = Color(0.12, 0.09, 0.07, 1)
+energy_multiplier = 1.0
+script = ExtResource("2_uo8be")
+metadata/_custom_type_script = "uid://syk1ngiur3pj"
+
+[node name="Node4D" type="Node4D"]
+script = ExtResource("1_76jyq")
+
+[node name="WorldEnvironment4D" type="WorldEnvironment4D" parent="."]
+current = true
+sky_material = SubResource("SkyMaterial4D_y4xo0")

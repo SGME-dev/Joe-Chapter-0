@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwutktq6y33wi"]
+
+[ext_resource type="ArrayPolyMesh4D" path="res://gun_poly.tres" id="1_vk1bi"]
+
+[node name="Node4D" type="Node4D"]
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="."]
+basis = Projection(10, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+mesh = ExtResource("1_vk1bi")

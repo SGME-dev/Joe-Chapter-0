@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://cdyfsktpeyfhq"]
+
+[ext_resource type="Script" uid="uid://gni5mgd6lube" path="res://black_hole_4d.gd" id="1_mspcf"]
+[ext_resource type="Script" uid="uid://b02qitmdj2pmo" path="res://black_hole_lens_4d.gd" id="2_pn60m"]
+
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_f2vk3"]
+
+[sub_resource type="BoxPolyMesh4D" id="BoxPolyMesh4D_pn60m"]
+
+[sub_resource type="GradientSkyMaterial4D" id="GradientSkyMaterial4D_pn60m"]
+
+[node name="Node4D" type="Node4D"]
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="."]
+position = Vector4(-0.5641084, 9.213536, 0, 0)
+material_override = SubResource("PolyMaterial4D_f2vk3")
+mesh = SubResource("BoxPolyMesh4D_pn60m")
+
+[node name="BlackHole4D" type="Node4D" parent="."]
+script = ExtResource("1_mspcf")
+metadata/_custom_type_script = "uid://gni5mgd6lube"
+
+[node name="Node4D" type="Node4D" parent="BlackHole4D"]
+script = ExtResource("2_pn60m")
+photon_ring_intensity = 1.5
+photon_ring_width = 0.06
+
+[node name="WorldEnvironment4D" type="WorldEnvironment4D" parent="."]
+current = true
+sky_material = SubResource("GradientSkyMaterial4D_pn60m")

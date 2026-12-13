@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://dded22t444xqh"]
+
+[sub_resource type="GradientSkyMaterial4D" id="GradientSkyMaterial4D_yh5pb"]
+shader_parameter/light0_color = Color(1, 0.45490196, 0, 1)
+shader_parameter/light0_enabled = true
+shader_parameter/light1_color = Color(1, 0.45490196, 0, 1)
+shader_parameter/light1_enabled = true
+shader_parameter/light2_color = Color(1, 0.45490196, 0, 1)
+shader_parameter/light2_enabled = true
+shader_parameter/light3_color = Color(1, 0.45490196, 0, 1)
+shader_parameter/light3_enabled = true
+shader_parameter/horizon_color = Color(0.38169703, 0.3008369, 0, 1)
+horizon_color = Color(0.38169703, 0.3008369, 0, 1)
+
+[sub_resource type="VolumetricCloudMaterial4D" id="VolumetricCloudMaterial4D_gr5xt"]
+
+[node name="Node4D" type="Node4D"]
+
+[node name="WorldEnvironment4D2" type="WorldEnvironment4D" parent="."]
+current = true
+sky_material = SubResource("GradientSkyMaterial4D_yh5pb")
+cloud_material = SubResource("VolumetricCloudMaterial4D_gr5xt")
+tonemap_mode = 3
+tonemap_exposure = 0.92
+tonemap_white = 2.26
+
+[node name="DirectionalLight4D2" type="DirectionalLight4D" parent="."]
+basis = Projection(0.035111755, 0, -0.18406227, -0.9822872, 0.34042102, 0.7301, 0.5844579, -0.09734817, -0.83932406, 0.5195191, -0.16010962, 0, -0.42239302, -0.4439077, 0.77388304, -0.16010962)
+light_color = Color(1, 0.85882354, 0.7019608, 1)
+light_energy = 0.5
+angular_radius_radians = 0.01919862177193762
