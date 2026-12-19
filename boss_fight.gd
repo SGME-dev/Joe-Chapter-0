@@ -197,7 +197,13 @@ func _process(delta: float) -> void:
 					$nuke/pos5.global_position = nuke_5_pos
 					
 					
-					await get_tree().create_timer(1.0).timeout
+					await get_tree().create_timer(0.5).timeout
+					$nuke/pos5/Explosion4D.play()
+					$nuke/pos4/Explosion4D.play()
+					$nuke/pos3/Explosion4D.play()
+					$nuke/pos2/Explosion4D.play()
+					$nuke/pos/Explosion4D.play()
+					await get_tree().create_timer(0.5).timeout
 					nuke_pos_choosen = false
 				$".".scale = Vector4(1, 2.524, 1, 1)
 				$".".global_position = Vector4(0, 1.762, 0, 0)

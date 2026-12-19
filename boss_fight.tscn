@@ -1,4 +1,4 @@
-[gd_scene load_steps=77 format=3 uid="uid://bb5n678jf514w"]
+[gd_scene load_steps=78 format=3 uid="uid://bb5n678jf514w"]
 
 [ext_resource type="Script" uid="uid://d1gyh8yaxk8ee" path="res://boss_fight.gd" id="1_n65jo"]
 [ext_resource type="CompressedTexture3D" uid="uid://bile1xwi3betp" path="res://Marble_White_007_basecolor.jpg" id="2_f0fes"]
@@ -7,6 +7,7 @@
 [ext_resource type="ArrayPolyMesh4D" path="res://gun_poly.tres" id="4_y2k5v"]
 [ext_resource type="PackedScene" uid="uid://cytl1r1yjrird" path="res://platform.tscn" id="5_y2k5v"]
 [ext_resource type="Script" uid="uid://gni5mgd6lube" path="res://black_hole_4d.gd" id="6_1bgo6"]
+[ext_resource type="Script" uid="uid://dnf2kb54unjxd" path="res://explosion_4d/explosion_4d.gd" id="6_mgb2n"]
 [ext_resource type="PackedScene" uid="uid://c0s58r1qa7jvh" path="res://player.tscn" id="6_y2k5v"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://cgp8qlb50tf1v" path="res://sword_poly.tres" id="7_cgdq2"]
 [ext_resource type="Script" uid="uid://b02qitmdj2pmo" path="res://black_hole_lens_4d.gd" id="7_mgb2n"]
@@ -680,7 +681,7 @@ advance_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_tt1ny"]
-states/End/position = Vector2(900, 102)
+states/End/position = Vector2(900, 101)
 states/Gun/node = SubResource("AnimationNodeAnimation_cgdq2")
 states/Gun/position = Vector2(887, 277)
 states/Start/position = Vector2(1683, 186)
@@ -1515,6 +1516,15 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="Explosion4D" type="Node4D" parent="boss/nuke/pos"]
+position = Vector4(0, -1.7881393e-07, 0, 0)
+basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+script = ExtResource("6_mgb2n")
+autoplay = false
+free_when_done = false
+progress = 0.0
+metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
 [node name="pos2" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
 
@@ -1531,8 +1541,18 @@ shape = SubResource("BoxShape4D_47mo0")
 [node name="MeshInstance4D4" type="MeshInstance4D" parent="boss/nuke/pos2/nuke/mesh"]
 position = Vector4(0.07198791, 0.12209511, -0.045028985, 0)
 basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.6952311, -7.830753e-08, 0, 0, 0, 0, 0.9999994)
+visible = false
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
+
+[node name="Explosion4D" type="Node4D" parent="boss/nuke/pos2"]
+position = Vector4(0, -1.7881393e-07, 0, 0)
+basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+script = ExtResource("6_mgb2n")
+autoplay = false
+free_when_done = false
+progress = 0.0
+metadata/_custom_type_script = "uid://dnf2kb54unjxd"
 
 [node name="pos3" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1553,6 +1573,15 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="Explosion4D" type="Node4D" parent="boss/nuke/pos3"]
+position = Vector4(0, -1.7881393e-07, 0, 0)
+basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+script = ExtResource("6_mgb2n")
+autoplay = false
+free_when_done = false
+progress = 0.0
+metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
 [node name="pos4" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
 
@@ -1572,8 +1601,18 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="Explosion4D" type="Node4D" parent="boss/nuke/pos4"]
+position = Vector4(0, -1.7881393e-07, 0, 0)
+basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+script = ExtResource("6_mgb2n")
+autoplay = false
+free_when_done = false
+progress = 0.0
+metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
 [node name="pos5" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
+visible = false
 
 [node name="nuke" type="Area4D" parent="boss/nuke/pos5"]
 position = Vector4(0, -13.303698, 0.15144597, 0)
@@ -1590,6 +1629,15 @@ position = Vector4(0.07198791, 0.12209511, -0.045028985, 0)
 basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.6952311, -7.830753e-08, 0, 0, 0, 0, 0.9999994)
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
+
+[node name="Explosion4D" type="Node4D" parent="boss/nuke/pos5"]
+position = Vector4(0, -1.7881393e-07, 0, 0)
+basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+script = ExtResource("6_mgb2n")
+autoplay = false
+free_when_done = false
+progress = 0.0
+metadata/_custom_type_script = "uid://dnf2kb54unjxd"
 
 [node name="black_hole" type="Node4D" parent="boss"]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)

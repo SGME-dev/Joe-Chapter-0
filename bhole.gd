@@ -1,5 +1,5 @@
 @tool
-class_name BlackHole4D
+class_name BlackHole4D2
 extends Node4D
 ## A black hole built from the PolyMesh files: a black shadow, a glowing disk, two jets, and a
 ## thin ring that always turns to face the camera (it fakes the light bent around the shadow).
