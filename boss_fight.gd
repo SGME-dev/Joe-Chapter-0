@@ -203,6 +203,11 @@ func _process(delta: float) -> void:
 					$nuke/pos3/Explosion4D.play()
 					$nuke/pos2/Explosion4D.play()
 					$nuke/pos/Explosion4D.play()
+					$nuke/pos5/AudioStreamPlayer.play()
+					$nuke/pos4/AudioStreamPlayer.play()
+					$nuke/pos3/AudioStreamPlayer.play()
+					$nuke/pos2/AudioStreamPlayer.play()
+					$nuke/pos/AudioStreamPlayer.play()
 					await get_tree().create_timer(0.5).timeout
 					nuke_pos_choosen = false
 				$".".scale = Vector4(1, 2.524, 1, 1)

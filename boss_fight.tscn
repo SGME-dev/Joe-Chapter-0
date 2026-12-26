@@ -1,4 +1,4 @@
-[gd_scene load_steps=78 format=3 uid="uid://bb5n678jf514w"]
+[gd_scene load_steps=79 format=3 uid="uid://bb5n678jf514w"]
 
 [ext_resource type="Script" uid="uid://d1gyh8yaxk8ee" path="res://boss_fight.gd" id="1_n65jo"]
 [ext_resource type="CompressedTexture3D" uid="uid://bile1xwi3betp" path="res://Marble_White_007_basecolor.jpg" id="2_f0fes"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c0s58r1qa7jvh" path="res://player.tscn" id="6_y2k5v"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://cgp8qlb50tf1v" path="res://sword_poly.tres" id="7_cgdq2"]
 [ext_resource type="Script" uid="uid://b02qitmdj2pmo" path="res://black_hole_lens_4d.gd" id="7_mgb2n"]
+[ext_resource type="AudioStream" uid="uid://415isjqx052h" path="res://nuclear-explosion-deep-massive-rumble-gfx-sounds-nuclear-explosion-deep-rumble-3-1-0m10s.mp3" id="7_q5cxl"]
 [ext_resource type="CompressedTexture3D" uid="uid://dv8barhn3jsma" path="res://Wood_Floor_016_basecolor.png" id="8_1bgo6"]
 [ext_resource type="ArrayPolyMesh4D" path="res://sword_handle_poly.tres" id="9_mgb2n"]
 [ext_resource type="ArrayPolyMesh4D" path="res://nuke_poly.tres" id="10_5lasl"]
@@ -704,7 +705,7 @@ states/nuke/position = Vector2(1174, 405)
 states/particles/node = SubResource("AnimationNodeAnimation_odjl2")
 states/particles/position = Vector2(1085, 286)
 transitions = ["Start", "choose_phase", SubResource("AnimationNodeStateMachineTransition_51gxd"), "choose_phase", "particles", SubResource("AnimationNodeStateMachineTransition_wkce8"), "choose_phase", "Gun", SubResource("AnimationNodeStateMachineTransition_ecurt"), "choose_phase", "Teleport", SubResource("AnimationNodeStateMachineTransition_bgy2h"), "choose_phase", "black_hole", SubResource("AnimationNodeStateMachineTransition_p33kh"), "choose_phase", "laser", SubResource("AnimationNodeStateMachineTransition_1chj5"), "choose_phase", "melee", SubResource("AnimationNodeStateMachineTransition_xa04f"), "choose_phase", "minions", SubResource("AnimationNodeStateMachineTransition_wagmh"), "nuke", "next_phase", SubResource("AnimationNodeStateMachineTransition_fs57i"), "minions", "next_phase", SubResource("AnimationNodeStateMachineTransition_l56fj"), "melee", "next_phase", SubResource("AnimationNodeStateMachineTransition_8psc0"), "laser", "next_phase", SubResource("AnimationNodeStateMachineTransition_uuehc"), "black_hole", "next_phase", SubResource("AnimationNodeStateMachineTransition_ikcqv"), "Teleport", "next_phase", SubResource("AnimationNodeStateMachineTransition_1fp8a"), "Gun", "next_phase", SubResource("AnimationNodeStateMachineTransition_wbwnj"), "particles", "next_phase", SubResource("AnimationNodeStateMachineTransition_1qusn"), "next_phase", "choose_phase", SubResource("AnimationNodeStateMachineTransition_p7r8s"), "choose_phase", "nuke", SubResource("AnimationNodeStateMachineTransition_47mo0")]
-graph_offset = Vector2(0, -100.050835)
+graph_offset = Vector2(0, 80.304985)
 
 [sub_resource type="PolyMaterial4D" id="PolyMaterial4D_y2k5v"]
 albedo_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
@@ -1517,13 +1518,16 @@ material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos"]
-position = Vector4(0, -1.7881393e-07, 0, 0)
-basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+position = Vector4(0, -0.5335909, 0, 0)
+basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
 script = ExtResource("6_mgb2n")
 autoplay = false
 free_when_done = false
 progress = 0.0
 metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos"]
+stream = ExtResource("7_q5cxl")
 
 [node name="pos2" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1546,13 +1550,16 @@ material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos2"]
-position = Vector4(0, -1.7881393e-07, 0, 0)
-basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+position = Vector4(0, -0.5335909, 0, 0)
+basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
 script = ExtResource("6_mgb2n")
 autoplay = false
 free_when_done = false
 progress = 0.0
 metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos2"]
+stream = ExtResource("7_q5cxl")
 
 [node name="pos3" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1574,13 +1581,16 @@ material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos3"]
-position = Vector4(0, -1.7881393e-07, 0, 0)
-basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+position = Vector4(0, -0.5335909, 0, 0)
+basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
 script = ExtResource("6_mgb2n")
 autoplay = false
 free_when_done = false
 progress = 0.0
 metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos3"]
+stream = ExtResource("7_q5cxl")
 
 [node name="pos4" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1602,13 +1612,16 @@ material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos4"]
-position = Vector4(0, -1.7881393e-07, 0, 0)
-basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+position = Vector4(0, -0.5335909, 0, 0)
+basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
 script = ExtResource("6_mgb2n")
 autoplay = false
 free_when_done = false
 progress = 0.0
 metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos4"]
+stream = ExtResource("7_q5cxl")
 
 [node name="pos5" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1631,13 +1644,16 @@ material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos5"]
-position = Vector4(0, -1.7881393e-07, 0, 0)
-basis = Projection(2.5, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 2.5)
+position = Vector4(0, -0.5335909, 0, 0)
+basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
 script = ExtResource("6_mgb2n")
 autoplay = false
 free_when_done = false
 progress = 0.0
 metadata/_custom_type_script = "uid://dnf2kb54unjxd"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos5"]
+stream = ExtResource("7_q5cxl")
 
 [node name="black_hole" type="Node4D" parent="boss"]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
