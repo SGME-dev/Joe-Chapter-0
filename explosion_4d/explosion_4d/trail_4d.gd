@@ -65,7 +65,7 @@ enum Axis { X, Y, Z, W }
 		_curve_texture.curve = width_curve
 ## How thick the ribbon is along its second sideways direction. When billboarded that is W, which
 ## decides how far from the visible slice the trail can be and still be seen.
-@export_range(0.0, 100.0, 0.01, "or_greater") var w_thickness: float = 0.8
+@export_range(0.0, 100.0, 0.01, "or_greater") var w_thickness: float = 2.0
 ## How much of the W thickness the trail fades out over. 0 cuts it off sharply at the slab's edge.
 @export_range(0.0, 1.0, 0.01) var w_fade: float = 0.6
 @export var mesh_alignment: MeshAlignment = MeshAlignment.BILLBOARD
@@ -99,8 +99,9 @@ enum Axis { X, Y, Z, W }
 @export_range(-100.0, 100.0, 0.01, "or_greater", "or_less") var tiling_multiplier: float = 1.0
 
 @export_group("Editor")
-## Editor only: moves the start of the trail around in a loop, without moving the node, so you can see
-## what the trail looks like. You can also just move the node in the 4D viewport.
+## Editor only: while the node is sitting still, loops the start of the trail around it, without moving
+## the node, so you can see what the trail looks like. As soon as you move the node yourself, the
+## trail follows it instead.
 @export var preview_motion: bool = true
 
 # The most points that one trail can hold. Must match MAX_POINTS in trail_4d.gdshader.
@@ -125,6 +126,9 @@ var _times: Array[float] = []
 var _clock: float = 0.0
 var _retract: float = 0.0
 var _warned: bool = false
+var _last_node_position: Vector4
+var _still_time: float = 0.0
+var _previewing: bool = false
 
 
 func _init() -> void:
@@ -171,8 +175,18 @@ func _process(delta: float) -> void:
 		return
 	_clock += delta
 	var head := global_position
+	# In the editor, nothing moves the node by itself. A node that has been still for a moment gets a
+	# made-up path to show what the trail looks like, and it goes away again as soon as the node moves.
+	var previewing := false
 	if Engine.is_editor_hint() and preview_motion:
-		head += Vector4(cos(_clock * 2.0) * 1.5, sin(_clock * 1.3) * 0.5, sin(_clock * 2.0) * 1.5, cos(_clock * 0.9) * 0.8)
+		_still_time = _still_time + delta if head.is_equal_approx(_last_node_position) else 0.0
+		previewing = _still_time > 0.4
+	_last_node_position = head
+	if previewing != _previewing:
+		_previewing = previewing
+		clear()
+	if previewing:
+		head += Vector4(cos(_clock * 2.0) * 1.5, sin(_clock * 1.3) * 0.5, sin(_clock * 2.0) * 1.5, 0.0)
 	var basis: Projection = global_basis
 	var width_dir := _axis_of(basis, width_axis)
 	var thickness_dir := _axis_of(basis, thickness_axis)

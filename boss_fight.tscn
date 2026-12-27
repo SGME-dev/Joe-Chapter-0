@@ -1,8 +1,10 @@
-[gd_scene load_steps=81 format=3 uid="uid://bb5n678jf514w"]
+[gd_scene load_steps=85 format=3 uid="uid://bb5n678jf514w"]
 
 [ext_resource type="Script" uid="uid://d1gyh8yaxk8ee" path="res://boss_fight.gd" id="1_n65jo"]
 [ext_resource type="CompressedTexture3D" uid="uid://bile1xwi3betp" path="res://Marble_White_007_basecolor.jpg" id="2_f0fes"]
+[ext_resource type="Script" uid="uid://705t2ihfykas" path="res://explosion_4d/explosion_4d/trail_4d.gd" id="2_mi35h"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://dwovfldsg7low" path="res://sphereinder_poly.off" id="3_htj63"]
+[ext_resource type="AudioStream" uid="uid://b40a2a5ej8kdk" path="res://ElevenLabs_Ultra-realistic_single_gunshot_sound_effect_from_a_Glock_17_9mm_semi-automatic_pistol_Sharp,_crisp_.mp3" id="3_wsot8"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://c66tlucjun8xk" path="res://hypersphere_poly.off" id="4_fl1h7"]
 [ext_resource type="Script" uid="uid://bk8l6a5exy4dj" path="res://explosion_4d/explosion_4d/laser_impact_4d.gd" id="4_pr63o"]
 [ext_resource type="ArrayPolyMesh4D" path="res://gun_poly.tres" id="4_y2k5v"]
@@ -547,6 +549,13 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxPolyMesh4D" id="BoxPolyMesh4D_f0fes"]
 
+[sub_resource type="Curve" id="Curve_mi35h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wsot8"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [sub_resource type="BoxShape4D" id="BoxShape4D_n65jo"]
 
 [sub_resource type="PolyMaterial4D" id="PolyMaterial4D_htj63"]
@@ -573,8 +582,8 @@ albedo_color = Color(0, 0.44483453, 0, 1)
 
 [sub_resource type="BoxShape4D" id="BoxShape4D_10w01"]
 
-[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_q5cxl"]
-albedo_source = 7
+[sub_resource type="PolyMaterial4D" id="PolyMaterial4D_mi35h"]
+albedo_source = 3
 albedo_texture_3d = ExtResource("8_1bgo6")
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_n65jo"]
@@ -751,6 +760,21 @@ shape = SubResource("CylinderShape4D_47mo0")
 basis = Projection(0.99999803, 0, 0, 0, 0, 0.9999983, 0, 0, 0, 0, 0.99999815, 0, 0, 0, 0, 1)
 material_override = SubResource("PolyMaterial4D_47mo0")
 mesh = SubResource("BoxPolyMesh4D_f0fes")
+
+[node name="Trail4D" type="Node4D" parent="boss/gun/bullet"]
+position = Vector4(0.15755987, 1.9073486e-06, -0.058205366, 0)
+basis = Projection(0.99999994, 0, 1.1368684e-13, 0, 0, 1.0000001, 0, 0, 0, 0, 0.9999995, 0, 0, 0, 0, 1)
+visible = false
+script = ExtResource("2_mi35h")
+emitting = false
+width = 0.05
+width_curve = SubResource("Curve_mi35h")
+color = Color(1, 0, 0, 1)
+color_gradient = SubResource("Gradient_wsot8")
+metadata/_custom_type_script = "uid://705t2ihfykas"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/gun/bullet"]
+stream = ExtResource("3_wsot8")
 
 [node name="laser" type="Node4D" parent="boss"]
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 13.357)
@@ -1814,7 +1838,7 @@ mesh = ExtResource("7_cgdq2")
 [node name="MeshInstance4D6" type="MeshInstance4D" parent="boss/melee/sword"]
 position = Vector4(0.59669006, -0.2822914, -0.6003222, 0)
 basis = Projection(3.211024, 0, 0, 0, 0, 0.8376644, 0, 0, 0, 0, 4.171122, 0, 0, 0, 0, 1)
-material_override = SubResource("PolyMaterial4D_q5cxl")
+material_override = SubResource("PolyMaterial4D_mi35h")
 mesh = ExtResource("9_mgb2n")
 
 [node name="spawner" type="Node4D" parent="boss"]

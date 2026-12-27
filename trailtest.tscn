@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3oj25say5u65"]
+
+[ext_resource type="Script" uid="uid://705t2ihfykas" path="res://explosion_4d/explosion_4d/trail_4d.gd" id="1_p7cwm"]
+
+[sub_resource type="Curve" id="Curve_43vc7"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_36qwh"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Node4D" type="Node4D"]
+
+[node name="Trail4D" type="Node4D" parent="."]
+position = Vector4(-0.8989534, 0.8866688, -1.951463, 0.5598738)
+script = ExtResource("1_p7cwm")
+width = 0.05
+width_curve = SubResource("Curve_43vc7")
+color = Color(1, 0, 0, 1)
+color_gradient = SubResource("Gradient_36qwh")
+metadata/_custom_type_script = "uid://705t2ihfykas"
