@@ -1,18 +1,20 @@
-[gd_scene load_steps=79 format=3 uid="uid://bb5n678jf514w"]
+[gd_scene load_steps=81 format=3 uid="uid://bb5n678jf514w"]
 
 [ext_resource type="Script" uid="uid://d1gyh8yaxk8ee" path="res://boss_fight.gd" id="1_n65jo"]
 [ext_resource type="CompressedTexture3D" uid="uid://bile1xwi3betp" path="res://Marble_White_007_basecolor.jpg" id="2_f0fes"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://dwovfldsg7low" path="res://sphereinder_poly.off" id="3_htj63"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://c66tlucjun8xk" path="res://hypersphere_poly.off" id="4_fl1h7"]
+[ext_resource type="Script" uid="uid://bk8l6a5exy4dj" path="res://explosion_4d/explosion_4d/laser_impact_4d.gd" id="4_pr63o"]
 [ext_resource type="ArrayPolyMesh4D" path="res://gun_poly.tres" id="4_y2k5v"]
+[ext_resource type="AudioStream" uid="uid://dmatvwb5krx8d" path="res://702908__newlocknew__elecsprk_electrical-discharges-with-sparkingsteady-2_em.mp3" id="5_gvp16"]
 [ext_resource type="PackedScene" uid="uid://cytl1r1yjrird" path="res://platform.tscn" id="5_y2k5v"]
 [ext_resource type="Script" uid="uid://gni5mgd6lube" path="res://black_hole_4d.gd" id="6_1bgo6"]
-[ext_resource type="Script" uid="uid://dnf2kb54unjxd" path="res://explosion_4d/explosion_4d.gd" id="6_mgb2n"]
 [ext_resource type="PackedScene" uid="uid://c0s58r1qa7jvh" path="res://player.tscn" id="6_y2k5v"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://cgp8qlb50tf1v" path="res://sword_poly.tres" id="7_cgdq2"]
 [ext_resource type="Script" uid="uid://b02qitmdj2pmo" path="res://black_hole_lens_4d.gd" id="7_mgb2n"]
 [ext_resource type="AudioStream" uid="uid://415isjqx052h" path="res://nuclear-explosion-deep-massive-rumble-gfx-sounds-nuclear-explosion-deep-rumble-3-1-0m10s.mp3" id="7_q5cxl"]
 [ext_resource type="CompressedTexture3D" uid="uid://dv8barhn3jsma" path="res://Wood_Floor_016_basecolor.png" id="8_1bgo6"]
+[ext_resource type="Script" uid="uid://c5vwsamc7ipfj" path="res://explosion_4d/explosion_4d/explosion_4d.gd" id="9_gvp16"]
 [ext_resource type="ArrayPolyMesh4D" path="res://sword_handle_poly.tres" id="9_mgb2n"]
 [ext_resource type="ArrayPolyMesh4D" path="res://nuke_poly.tres" id="10_5lasl"]
 
@@ -786,6 +788,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D" type="Node4D" parent="boss/laser/ring _1/bullet2"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet3" type="Node4D" parent="boss/laser/ring _1" groups=["enemy_lasers"]]
 position = Vector4(2, 0, 0, 0)
 basis = Projection(-6.752346e-07, 2.6155186, 0, 0, -1.2633592, -9.350162e-09, 0, 0, 0, 0, 1.2916962, 0, 0, 0, 0, 0.9999991)
@@ -816,6 +824,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D" type="Node4D" parent="boss/laser/ring _1/bullet3"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet4" type="Node4D" parent="boss/laser/ring _1" groups=["enemy_lasers"]]
 position = Vector4(0, 0, 2, 0)
 basis = Projection(-6.752346e-07, 2.6155188, 0, 0, -1.2633593, -9.350162e-09, 0, 0, 0, 0, 1.2916962, 0, 0, 0, 0, 0.99999917)
@@ -845,6 +859,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D" type="Node4D" parent="boss/laser/ring _1/bullet4"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="ring _2" type="Node4D" parent="boss/laser"]
 basis = Projection(0.9238795, 0, -0.38268346, 0, 0, 1, 0, 0, 0.38268346, 0, 0.9238795, 0, 0, 0, 0, 1)
@@ -879,6 +899,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet5"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet6" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(0, 0, -7.5, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -908,6 +934,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet6"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="bullet7" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(0, 0, 7.5, 0)
@@ -939,6 +971,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet7"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet8" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(-7.5, 0, 0, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -968,6 +1006,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet8"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="bullet9" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(7.5, 0, 0, 0)
@@ -999,6 +1043,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet9"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet10" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(7.5, 0, 7.5, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -1028,6 +1078,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet10"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="bullet11" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(7.5, 0, -7.5, 0)
@@ -1059,6 +1115,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet11"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet12" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(-7.5, 0, -7.5, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -1089,6 +1151,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet12"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet13" type="Node4D" parent="boss/laser/ring _2" groups=["enemy_lasers"]]
 position = Vector4(-7.5, 0, 7.5, 0)
 basis = Projection(-6.752345e-07, 2.6155186, 0, 0, -1.263359, -9.350162e-09, 0, 0, 0, 0, 1.291696, 0, 0, 0, 0, 0.999999)
@@ -1118,6 +1186,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _2/bullet13"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="ring _3" type="Node4D" parent="boss/laser"]
 basis = Projection(0.7071067, 0, -0.7071067, 0, 0, 0.99999994, 0, 0, 0.7071067, 0, 0.7071067, 0, 0, 0, 0, 0.99999994)
@@ -1152,6 +1226,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet14"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet15" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(12.5, 0, 0, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -1181,6 +1261,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet15"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="bullet16" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(0, 0, -12.5, 0)
@@ -1212,6 +1298,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet16"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet17" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(-12.5, 0, 0, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -1241,6 +1333,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet17"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="bullet18" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(-12.5, 0, -12.5, 0)
@@ -1272,6 +1370,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet18"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet19" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(12.5, 0, -12.5, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -1301,6 +1405,12 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet19"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
 
 [node name="bullet20" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(12.5, 0, 12.5, 0)
@@ -1332,6 +1442,12 @@ basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
 
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet20"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
 [node name="bullet21" type="Node4D" parent="boss/laser/ring _3" groups=["enemy_lasers"]]
 position = Vector4(-12.5, 0, 12.5, 0)
 basis = Projection(-6.7523456e-07, 2.6155186, 0, 0, -1.2633591, -9.350162e-09, 0, 0, 0, 0, 1.2916961, 0, 0, 0, 0, 0.99999905)
@@ -1361,6 +1477,15 @@ position = Vector4(-5.364418e-07, -0.011071444, 0.0684597, 0.03558221)
 basis = Projection(-3.2783543e-08, 4.9742925e-15, -0.52931535, 0, -7.6115025e-10, 0.53708386, 0, 0, -1.0927846e-08, 1.6580949e-15, 3.371184e-16, 0.5738748, -0.5, 7.58657e-08, 1.5424739e-08, -5.0169724e-08)
 material_override = SubResource("PolyMaterial4D_fl1h7")
 mesh = ExtResource("3_htj63")
+
+[node name="LaserImpact4D2" type="Node4D" parent="boss/laser/ring _3/bullet21"]
+position = Vector4(-0.2512611, -0.8168417, 0, 0)
+basis = Projection(0.4062357, -1.4210855e-14, 0, 0, 1.210597e-13, 3.4606485, 0, 0, 0, 0, 2.888658, 0, 0, 0, 0, 0.9999999)
+script = ExtResource("4_pr63o")
+metadata/_custom_type_script = "uid://bk8l6a5exy4dj"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/laser"]
+stream = ExtResource("5_gvp16")
 
 [node name="particles" type="Node4D" parent="boss"]
 visible = false
@@ -1517,17 +1642,15 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos"]
+stream = ExtResource("7_q5cxl")
+
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
-script = ExtResource("6_mgb2n")
-autoplay = false
+script = ExtResource("9_gvp16")
 free_when_done = false
-progress = 0.0
-metadata/_custom_type_script = "uid://dnf2kb54unjxd"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos"]
-stream = ExtResource("7_q5cxl")
+metadata/_custom_type_script = "uid://c5vwsamc7ipfj"
 
 [node name="pos2" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1549,17 +1672,15 @@ visible = false
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos2"]
+stream = ExtResource("7_q5cxl")
+
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos2"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
-script = ExtResource("6_mgb2n")
-autoplay = false
+script = ExtResource("9_gvp16")
 free_when_done = false
-progress = 0.0
-metadata/_custom_type_script = "uid://dnf2kb54unjxd"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos2"]
-stream = ExtResource("7_q5cxl")
+metadata/_custom_type_script = "uid://c5vwsamc7ipfj"
 
 [node name="pos3" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1580,17 +1701,15 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos3"]
+stream = ExtResource("7_q5cxl")
+
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos3"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
-script = ExtResource("6_mgb2n")
-autoplay = false
+script = ExtResource("9_gvp16")
 free_when_done = false
-progress = 0.0
-metadata/_custom_type_script = "uid://dnf2kb54unjxd"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos3"]
-stream = ExtResource("7_q5cxl")
+metadata/_custom_type_script = "uid://c5vwsamc7ipfj"
 
 [node name="pos4" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1611,17 +1730,15 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos4"]
+stream = ExtResource("7_q5cxl")
+
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos4"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
-script = ExtResource("6_mgb2n")
-autoplay = false
+script = ExtResource("9_gvp16")
 free_when_done = false
-progress = 0.0
-metadata/_custom_type_script = "uid://dnf2kb54unjxd"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos4"]
-stream = ExtResource("7_q5cxl")
+metadata/_custom_type_script = "uid://c5vwsamc7ipfj"
 
 [node name="pos5" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
@@ -1643,17 +1760,15 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos5"]
+stream = ExtResource("7_q5cxl")
+
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos5"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
-script = ExtResource("6_mgb2n")
-autoplay = false
+script = ExtResource("9_gvp16")
 free_when_done = false
-progress = 0.0
-metadata/_custom_type_script = "uid://dnf2kb54unjxd"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos5"]
-stream = ExtResource("7_q5cxl")
+metadata/_custom_type_script = "uid://c5vwsamc7ipfj"
 
 [node name="black_hole" type="Node4D" parent="boss"]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
