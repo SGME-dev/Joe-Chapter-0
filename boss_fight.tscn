@@ -36,6 +36,21 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector4(-0.62657106, -5.682101e-08, 0.26807335, 2.3841858e-06), Vector4(-70.87698, -5.772231e-08, 0.26807335, 2.6226044e-06)]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("gun/bullet/AudioStreamPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_wsot8")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_10w01"]
 length = 0.001
@@ -394,6 +409,21 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector4(0, 3.9625041, 0.07572303, 0), Vector4(0, -13.303698, 0.15144597, 0)]
 }
+tracks/5/type = "audio"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("nuke/pos/AudioStreamPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.1232,
+"stream": ExtResource("7_q5cxl")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/5/use_blend = true
 
 [sub_resource type="Animation" id="Animation_n65jo"]
 resource_name = "particles"
@@ -716,7 +746,7 @@ states/nuke/position = Vector2(1174, 405)
 states/particles/node = SubResource("AnimationNodeAnimation_odjl2")
 states/particles/position = Vector2(1085, 286)
 transitions = ["Start", "choose_phase", SubResource("AnimationNodeStateMachineTransition_51gxd"), "choose_phase", "particles", SubResource("AnimationNodeStateMachineTransition_wkce8"), "choose_phase", "Gun", SubResource("AnimationNodeStateMachineTransition_ecurt"), "choose_phase", "Teleport", SubResource("AnimationNodeStateMachineTransition_bgy2h"), "choose_phase", "black_hole", SubResource("AnimationNodeStateMachineTransition_p33kh"), "choose_phase", "laser", SubResource("AnimationNodeStateMachineTransition_1chj5"), "choose_phase", "melee", SubResource("AnimationNodeStateMachineTransition_xa04f"), "choose_phase", "minions", SubResource("AnimationNodeStateMachineTransition_wagmh"), "nuke", "next_phase", SubResource("AnimationNodeStateMachineTransition_fs57i"), "minions", "next_phase", SubResource("AnimationNodeStateMachineTransition_l56fj"), "melee", "next_phase", SubResource("AnimationNodeStateMachineTransition_8psc0"), "laser", "next_phase", SubResource("AnimationNodeStateMachineTransition_uuehc"), "black_hole", "next_phase", SubResource("AnimationNodeStateMachineTransition_ikcqv"), "Teleport", "next_phase", SubResource("AnimationNodeStateMachineTransition_1fp8a"), "Gun", "next_phase", SubResource("AnimationNodeStateMachineTransition_wbwnj"), "particles", "next_phase", SubResource("AnimationNodeStateMachineTransition_1qusn"), "next_phase", "choose_phase", SubResource("AnimationNodeStateMachineTransition_p7r8s"), "choose_phase", "nuke", SubResource("AnimationNodeStateMachineTransition_47mo0")]
-graph_offset = Vector2(0, 80.304985)
+graph_offset = Vector2(0, 15.547794)
 
 [sub_resource type="PolyMaterial4D" id="PolyMaterial4D_y2k5v"]
 albedo_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
@@ -774,7 +804,6 @@ color_gradient = SubResource("Gradient_wsot8")
 metadata/_custom_type_script = "uid://705t2ihfykas"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/gun/bullet"]
-stream = ExtResource("3_wsot8")
 
 [node name="laser" type="Node4D" parent="boss"]
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 13.357)
@@ -1667,7 +1696,6 @@ material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos"]
-stream = ExtResource("7_q5cxl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos"]
 position = Vector4(0, -0.5335909, 0, 0)
@@ -1696,9 +1724,6 @@ visible = false
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos2"]
-stream = ExtResource("7_q5cxl")
-
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos2"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
@@ -1724,9 +1749,6 @@ position = Vector4(0.07198791, 0.12209511, -0.045028985, 0)
 basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.6952311, -7.830753e-08, 0, 0, 0, 0, 0.9999994)
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos3"]
-stream = ExtResource("7_q5cxl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos3"]
 position = Vector4(0, -0.5335909, 0, 0)
@@ -1754,9 +1776,6 @@ basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.695
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos4"]
-stream = ExtResource("7_q5cxl")
-
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos4"]
 position = Vector4(0, -0.5335909, 0, 0)
 basis = Projection(2.5000002, 0, 0, 0, 0, 0.91240823, 0, 0, 0, 0, 2.5000002, 0, 0, 0, 0, 2.5000002)
@@ -1783,9 +1802,6 @@ position = Vector4(0.07198791, 0.12209511, -0.045028985, 0)
 basis = Projection(2.7968178, 0, 0, 0, 0, -3.038952e-08, -1.7914677, 0, 0, 0.6952311, -7.830753e-08, 0, 0, 0, 0, 0.9999994)
 material_override = SubResource("PolyMaterial4D_tt0ij")
 mesh = ExtResource("10_5lasl")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/nuke/pos5"]
-stream = ExtResource("7_q5cxl")
 
 [node name="Explosion4D" type="Node4D" parent="boss/nuke/pos5"]
 position = Vector4(0, -0.5335909, 0, 0)

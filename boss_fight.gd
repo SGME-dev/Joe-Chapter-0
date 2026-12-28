@@ -65,7 +65,8 @@ func _process(delta: float) -> void:
 		animation_player.play("choose_phase")
 	match boss_state:
 			"Gun":
-				$gun/bullet/AudioStreamPlayer.play()
+				
+				
 				$gun/bullet/Trail4D.emitting = true
 				$laser/AudioStreamPlayer.stop()
 				$gun.visible = true
@@ -82,6 +83,7 @@ func _process(delta: float) -> void:
 				stop_minion_spawning = false
 				minion_cooldown = false
 				teleported = false
+				
 				# 1. Calculate 4D direction to player
 				var current_pos: Vector4 = global_position
 				var target_pos: Vector4 = character_body_4d_2.global_position
@@ -126,7 +128,7 @@ func _process(delta: float) -> void:
 				# 5. Apply the projection basis to rotate the enemy smoothly
 				basis = Projection(right_x, up_y, forward_z, ana_w)
 				$".".scale = Vector4(1, 2.524, 1, 1)
-				await get_tree().create_timer(1).timeout
+				
 			"laser":
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.play()
@@ -207,18 +209,8 @@ func _process(delta: float) -> void:
 					$nuke/pos5.global_position = nuke_5_pos
 					
 					
-					await get_tree().create_timer(0.5).timeout
-					$nuke/pos5/Explosion4D.play()
-					$nuke/pos4/Explosion4D.play()
-					$nuke/pos3/Explosion4D.play()
-					$nuke/pos2/Explosion4D.play()
-					$nuke/pos/Explosion4D.play()
-					$nuke/pos5/AudioStreamPlayer.play()
-					$nuke/pos4/AudioStreamPlayer.play()
-					$nuke/pos3/AudioStreamPlayer.play()
-					$nuke/pos2/AudioStreamPlayer.play()
-					$nuke/pos/AudioStreamPlayer.play()
-					await get_tree().create_timer(0.5).timeout
+					
+					await get_tree().create_timer(1).timeout
 					nuke_pos_choosen = false
 				$".".scale = Vector4(1, 2.524, 1, 1)
 				$".".global_position = Vector4(0, 1.762, 0, 0)
