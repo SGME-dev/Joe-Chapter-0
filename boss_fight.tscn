@@ -1,4 +1,4 @@
-[gd_scene load_steps=85 format=3 uid="uid://bb5n678jf514w"]
+[gd_scene load_steps=88 format=3 uid="uid://bb5n678jf514w"]
 
 [ext_resource type="Script" uid="uid://d1gyh8yaxk8ee" path="res://boss_fight.gd" id="1_n65jo"]
 [ext_resource type="CompressedTexture3D" uid="uid://bile1xwi3betp" path="res://Marble_White_007_basecolor.jpg" id="2_f0fes"]
@@ -19,6 +19,9 @@
 [ext_resource type="Script" uid="uid://c5vwsamc7ipfj" path="res://explosion_4d/explosion_4d/explosion_4d.gd" id="9_gvp16"]
 [ext_resource type="ArrayPolyMesh4D" path="res://sword_handle_poly.tres" id="9_mgb2n"]
 [ext_resource type="ArrayPolyMesh4D" path="res://nuke_poly.tres" id="10_5lasl"]
+[ext_resource type="Script" uid="uid://bmkfoy65ylska" path="res://smoke_4d/smoke_4d/smoke_4d.gd" id="10_jj2l7"]
+[ext_resource type="AudioStream" uid="uid://b4tmmjydq6uj" path="res://floraphonic-smoke-machine-spray-3-185122.mp3" id="11_odjl2"]
+[ext_resource type="AudioStream" uid="uid://3pprydw0qt6f" path="res://Screen Recording 2026-12-29 125615.wav" id="16_51gxd"]
 
 [sub_resource type="Animation" id="Animation_kcgai"]
 resource_name = "Gun"
@@ -288,7 +291,8 @@ resource_name = "Teleport"
 
 [sub_resource type="Animation" id="Animation_47mo0"]
 resource_name = "black_hole"
-length = 2.0
+length = 32.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -301,6 +305,21 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector4(0, 0, 0, 0), Vector4(1, 1, 1, 1)]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("black_hole/AudioStreamPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.5,
+"stream": ExtResource("16_51gxd")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_fl1h7"]
 resource_name = "blank_slate_to_stop_minion_spawning"
@@ -746,7 +765,7 @@ states/nuke/position = Vector2(1174, 405)
 states/particles/node = SubResource("AnimationNodeAnimation_odjl2")
 states/particles/position = Vector2(1085, 286)
 transitions = ["Start", "choose_phase", SubResource("AnimationNodeStateMachineTransition_51gxd"), "choose_phase", "particles", SubResource("AnimationNodeStateMachineTransition_wkce8"), "choose_phase", "Gun", SubResource("AnimationNodeStateMachineTransition_ecurt"), "choose_phase", "Teleport", SubResource("AnimationNodeStateMachineTransition_bgy2h"), "choose_phase", "black_hole", SubResource("AnimationNodeStateMachineTransition_p33kh"), "choose_phase", "laser", SubResource("AnimationNodeStateMachineTransition_1chj5"), "choose_phase", "melee", SubResource("AnimationNodeStateMachineTransition_xa04f"), "choose_phase", "minions", SubResource("AnimationNodeStateMachineTransition_wagmh"), "nuke", "next_phase", SubResource("AnimationNodeStateMachineTransition_fs57i"), "minions", "next_phase", SubResource("AnimationNodeStateMachineTransition_l56fj"), "melee", "next_phase", SubResource("AnimationNodeStateMachineTransition_8psc0"), "laser", "next_phase", SubResource("AnimationNodeStateMachineTransition_uuehc"), "black_hole", "next_phase", SubResource("AnimationNodeStateMachineTransition_ikcqv"), "Teleport", "next_phase", SubResource("AnimationNodeStateMachineTransition_1fp8a"), "Gun", "next_phase", SubResource("AnimationNodeStateMachineTransition_wbwnj"), "particles", "next_phase", SubResource("AnimationNodeStateMachineTransition_1qusn"), "next_phase", "choose_phase", SubResource("AnimationNodeStateMachineTransition_p7r8s"), "choose_phase", "nuke", SubResource("AnimationNodeStateMachineTransition_47mo0")]
-graph_offset = Vector2(0, 15.547794)
+graph_offset = Vector2(0, 6.2967644)
 
 [sub_resource type="PolyMaterial4D" id="PolyMaterial4D_y2k5v"]
 albedo_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
@@ -1673,6 +1692,16 @@ basis = Projection(1, 0, 0, 0, 0, 0.397, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 material_override = SubResource("PolyMaterial4D_5lasl")
 mesh = ExtResource("4_fl1h7")
 
+[node name="Smoke4D" type="Node4D" parent="boss/particles"]
+position = Vector4(0, -1.0183839, 0, 0)
+basis = Projection(4.517301, 0, 0, 0, 0, 1.1121807, 0, 0, 0, 0, 3.5386114, 0, 0, 0, 0, 2)
+script = ExtResource("10_jj2l7")
+color_light = Color(0.9574451, 0.68421274, 0.8605678, 1)
+metadata/_custom_type_script = "uid://bmkfoy65ylska"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/particles"]
+stream = ExtResource("11_odjl2")
+
 [node name="nuke" type="Node4D" parent="boss"]
 visible = false
 
@@ -1829,6 +1858,8 @@ metadata/_custom_type_script = "uid://gni5mgd6lube"
 [node name="BlackHoleLens4D" type="Node4D" parent="boss/black_hole/black_hole/BlackHole4D"]
 script = ExtResource("7_mgb2n")
 metadata/_custom_type_script = "uid://b02qitmdj2pmo"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/black_hole"]
 
 [node name="melee" type="Node4D" parent="boss"]
 position = Vector4(-0.22859071, 0.16080123, 1.4434367, 0)

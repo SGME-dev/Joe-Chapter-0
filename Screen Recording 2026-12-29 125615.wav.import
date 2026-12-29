@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://3pprydw0qt6f"
+path="res://.godot/imported/Screen Recording 2026-12-29 125615.wav-327dc687f181b358cce773e2b15c4253.sample"
+
+[deps]
+
+source_file="res://Screen Recording 2026-12-29 125615.wav"
+dest_files=["res://.godot/imported/Screen Recording 2026-12-29 125615.wav-327dc687f181b358cce773e2b15c4253.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

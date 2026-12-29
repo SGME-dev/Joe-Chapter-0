@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 	match boss_state:
 			"Gun":
 				
-				
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = true
 				$laser/AudioStreamPlayer.stop()
 				$gun.visible = true
@@ -130,6 +130,7 @@ func _process(delta: float) -> void:
 				$".".scale = Vector4(1, 2.524, 1, 1)
 				
 			"laser":
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.play()
 				$MeshInstance4D2.visible = false
@@ -150,6 +151,7 @@ func _process(delta: float) -> void:
 				$".".global_position = Vector4(0, 1.762, 0, 0)
 				$".".rotation_degrees = AABB(Vector3.ZERO, Vector3.ZERO)
 			"particles":
+				$particles/AudioStreamPlayer.play()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.stop()
 				$MeshInstance4D2.visible = false
@@ -183,6 +185,7 @@ func _process(delta: float) -> void:
 						global_position += dir_to_player * speed * delta
 				$".".scale = Vector4(1, 2.524, 1, 1)
 			"nuke":
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.stop()
 				$MeshInstance4D2.visible = false
@@ -216,6 +219,7 @@ func _process(delta: float) -> void:
 				$".".global_position = Vector4(0, 1.762, 0, 0)
 				$".".rotation_degrees = AABB(Vector3.ZERO, Vector3.ZERO)
 			"black_hole":
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.stop()
 				$MeshInstance4D2.visible = false
@@ -249,6 +253,7 @@ func _process(delta: float) -> void:
 				$".".global_position = Vector4(0, 1.762, 0, 0)
 				$".".rotation_degrees = AABB(Vector3.ZERO, Vector3.ZERO)
 			"melee":
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.stop()
 				$MeshInstance4D2.visible = false
@@ -321,6 +326,7 @@ func _process(delta: float) -> void:
 				basis = Projection(right_x, up_y, forward_z, ana_w)
 				$".".scale = Vector4(1, 2.524, 1, 1)
 			"Teleport":
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.stop()
 				$MeshInstance4D2.visible = false
@@ -345,6 +351,7 @@ func _process(delta: float) -> void:
 				$".".scale = Vector4(1, 2.524, 1, 1)
 				$".".rotation_degrees = AABB(Vector3.ZERO, Vector3.ZERO)
 			"minions":
+				$particles/AudioStreamPlayer.stop()
 				$gun/bullet/Trail4D.emitting = false
 				$laser/AudioStreamPlayer.stop()
 				$MeshInstance4D2.visible = false
