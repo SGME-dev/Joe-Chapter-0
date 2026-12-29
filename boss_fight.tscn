@@ -723,7 +723,7 @@ advance_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_tt1ny"]
-states/End/position = Vector2(915, 107)
+states/End/position = Vector2(900, 101)
 states/Gun/node = SubResource("AnimationNodeAnimation_cgdq2")
 states/Gun/position = Vector2(887, 277)
 states/Start/position = Vector2(1683, 186)
@@ -1674,6 +1674,7 @@ material_override = SubResource("PolyMaterial4D_5lasl")
 mesh = ExtResource("4_fl1h7")
 
 [node name="nuke" type="Node4D" parent="boss"]
+visible = false
 
 [node name="pos" type="Node4D" parent="boss/nuke" groups=["nuke"]]
 basis = Projection(0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994, 0, 0, 0, 0, 0.99999994)
