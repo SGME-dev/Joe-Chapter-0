@@ -6,6 +6,8 @@ extends RefCounted
 const LATTICE: float = 0.14
 const NEEDLE_HALF_LENGTH: float = 0.05
 const NEEDLE_HALF_WIDTH: float = 0.02
+# Must match the constants in the shaders that use make_blobs(). A blob has to fit inside half a lattice step.
+const BLOB_RADIUS: float = 0.06
 
 
 ## Builds a poly mesh out of tetrahedra. `tetrahedra` holds four vertex indices per entry.
@@ -82,6 +84,12 @@ static func use_cross_section_in_editor() -> void:
 ## A tetrahedral 3-sphere (the surface of a 4D ball) as a poly mesh. It starts from the 16 cells
 ## of an orthoplex, and splits each cell into 8 `subdivisions` times.
 static func make_glome(subdivisions: int) -> ArrayPolyMesh4D:
+	var data := _glome_data(subdivisions)
+	return FxUtil4D.poly_mesh_from_tetrahedra(data[0], data[1])
+
+
+# The vertices and tetrahedra of a unit glome: [PackedVector4Array, Array[PackedInt32Array]].
+static func _glome_data(subdivisions: int) -> Array:
 	var vertices := PackedVector4Array([
 		Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0),
 		Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 0), Vector4(0, 0, 0, 1), Vector4(0, 0, 0, -1),
@@ -117,14 +125,32 @@ static func make_glome(subdivisions: int) -> ArrayPolyMesh4D:
 				next.append(PackedInt32Array(child))
 		cells = next
 
-	return FxUtil4D.poly_mesh_from_tetrahedra(vertices, cells)
+	return [vertices, cells]
 
 
-## A field of tiny needles, each on its own point of a 4D lattice. A needle is a tetrahedron
-## stretched along X, which makes a 4D prism, and a prism's boundary is two tetrahedron caps plus
-## four triangular prisms of three tetrahedra each, so 14 tetrahedra per needle.
-static func make_needles(count: int) -> ArrayPolyMesh4D:
-	# Every lattice point inside the ball, in a fixed random order so the same bolts always come first.
+## A field of small glomes (4D balls), each on its own point of the same lattice as the needles.
+## Every one is a copy of a unit glome shrunk to BLOB_RADIUS, so a shader can tell a blob's centre
+## and which blob it is from any of its vertices, and then put the whole thing somewhere else.
+static func make_blobs(count: int, subdivisions: int) -> ArrayPolyMesh4D:
+	var points := _lattice_points()
+	count = mini(count, points.size())
+	var glome := _glome_data(subdivisions)
+	var glome_vertices: PackedVector4Array = glome[0]
+	var glome_cells: Array[PackedInt32Array] = glome[1]
+	var vertices := PackedVector4Array()
+	var tetrahedra: Array[PackedInt32Array] = []
+	for n in count:
+		var centre := Vector4(points[n]) * LATTICE
+		var base: int = vertices.size()
+		for v in glome_vertices:
+			vertices.append(centre + v * BLOB_RADIUS)
+		for cell in glome_cells:
+			tetrahedra.append(PackedInt32Array([base + cell[0], base + cell[1], base + cell[2], base + cell[3]]))
+	return FxUtil4D.poly_mesh_from_tetrahedra(vertices, tetrahedra)
+
+
+# Every lattice point inside the ball, in a fixed random order so the same ones always come first.
+static func _lattice_points() -> Array[Vector4i]:
 	var points: Array[Vector4i] = []
 	var reach: int = int(ceil(0.93 / LATTICE))
 	for x in range(-reach, reach + 1):
@@ -141,6 +167,14 @@ static func make_needles(count: int) -> ArrayPolyMesh4D:
 		var swap: Vector4i = points[i]
 		points[i] = points[j]
 		points[j] = swap
+	return points
+
+
+## A field of tiny needles, each on its own point of a 4D lattice. A needle is a tetrahedron
+## stretched along X, which makes a 4D prism, and a prism's boundary is two tetrahedron caps plus
+## four triangular prisms of three tetrahedra each, so 14 tetrahedra per needle.
+static func make_needles(count: int) -> ArrayPolyMesh4D:
+	var points := _lattice_points()
 	count = mini(count, points.size())
 
 	var corners := [Vector3(1, 1, 1), Vector3(1, -1, -1), Vector3(-1, 1, -1), Vector3(-1, -1, 1)]
