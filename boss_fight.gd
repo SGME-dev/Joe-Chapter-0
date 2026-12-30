@@ -492,6 +492,7 @@ func _process(delta: float) -> void:
 	if $melee.visible:
 		if character_body_4d_2 and global_position.distance_to(character_body_4d_2.global_position) < 2.5:
 			if "health" in character_body_4d_2:
+				$melee/AnimationPlayer.play("swing")
 				if double:
 					character_body_4d_2.health -= 50
 				else:
@@ -501,6 +502,8 @@ func _process(delta: float) -> void:
 				has_hit = true
 				await get_tree().create_timer(1).timeout
 				has_hit = false
+		if $melee/AnimationPlayer.animation_finished:
+			$melee/AnimationPlayer.play("RESET")
 	if $teleport.visible:
 		if character_body_4d_2 and global_position.distance_to(character_body_4d_2.global_position) < 2:
 			if "health" in character_body_4d_2:
