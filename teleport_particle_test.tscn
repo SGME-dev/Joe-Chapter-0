@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bajchd8jkqbu0"]
+
+[ext_resource type="Script" uid="uid://dt2bpfls7nht6" path="res://teleport_4d/teleport_4d/teleport_4d.gd" id="1_ir6kf"]
+
+[node name="teleport_particle_test" type="Node4D"]
+
+[node name="Teleport4D" type="Node4D" parent="."]
+script = ExtResource("1_ir6kf")
+metadata/_custom_type_script = "uid://dt2bpfls7nht6"

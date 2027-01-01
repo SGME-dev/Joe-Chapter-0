@@ -1,8 +1,9 @@
-[gd_scene load_steps=92 format=3 uid="uid://bb5n678jf514w"]
+[gd_scene load_steps=94 format=3 uid="uid://bb5n678jf514w"]
 
 [ext_resource type="Script" uid="uid://d1gyh8yaxk8ee" path="res://boss_fight.gd" id="1_n65jo"]
 [ext_resource type="CompressedTexture3D" uid="uid://bile1xwi3betp" path="res://Marble_White_007_basecolor.jpg" id="2_f0fes"]
 [ext_resource type="Script" uid="uid://705t2ihfykas" path="res://explosion_4d/explosion_4d/trail_4d.gd" id="2_mi35h"]
+[ext_resource type="AudioStream" uid="uid://dw4k6dh006f0l" path="res://teleport1_Cw1ot9l.mp3" id="3_bgy2h"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://dwovfldsg7low" path="res://sphereinder_poly.off" id="3_htj63"]
 [ext_resource type="AudioStream" uid="uid://b40a2a5ej8kdk" path="res://ElevenLabs_Ultra-realistic_single_gunshot_sound_effect_from_a_Glock_17_9mm_semi-automatic_pistol_Sharp,_crisp_.mp3" id="3_wsot8"]
 [ext_resource type="ArrayPolyMesh4D" uid="uid://c66tlucjun8xk" path="res://hypersphere_poly.off" id="4_fl1h7"]
@@ -23,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://3pprydw0qt6f" path="res://Screen Recording 2026-12-29 125615.wav" id="16_51gxd"]
 [ext_resource type="ArrayPolyMesh4D" path="res://sword_blade_poly.tres" id="17_51gxd"]
 [ext_resource type="AudioStream" uid="uid://bsej2a857juek" path="res://dragon-studio-sword-slice-393847.mp3" id="20_wkce8"]
+[ext_resource type="Script" uid="uid://dt2bpfls7nht6" path="res://teleport_4d/teleport_4d/teleport_4d.gd" id="21_ecurt"]
 
 [sub_resource type="Animation" id="Animation_kcgai"]
 resource_name = "Gun"
@@ -289,6 +291,22 @@ tracks/18/keys = {
 
 [sub_resource type="Animation" id="Animation_y2k5v"]
 resource_name = "Teleport"
+loop_mode = 1
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("teleport/AudioStreamPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_bgy2h")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
 
 [sub_resource type="Animation" id="Animation_47mo0"]
 resource_name = "black_hole"
@@ -1939,6 +1957,7 @@ metadata/_custom_type_script = "uid://b02qitmdj2pmo"
 [node name="melee" type="Node4D" parent="boss"]
 position = Vector4(-0.22859071, 0.16080123, 1.4434367, 0)
 basis = Projection(0.9999991, 0, 0, 0, 0, 0.9999993, 0, 0, 0, 0, 0.9999991, 0, 0, 0, 0, 0.9999991)
+visible = false
 
 [node name="Area4D" type="Area4D" parent="boss/melee"]
 position = Vector4(0, 0, 0.3805002, 0)
@@ -2032,6 +2051,13 @@ basis = Projection(0.9999984, 0, 0, 0, 0, 0.9999991, 0, 0, 0, 0, 0.9999984, 0, 0
 
 [node name="teleport" type="Node4D" parent="boss"]
 visible = false
+
+[node name="Teleport4D" type="Node4D" parent="boss/teleport"]
+basis = Projection(1, 0, 0, 0, 0, 0.39, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+script = ExtResource("21_ecurt")
+metadata/_custom_type_script = "uid://dt2bpfls7nht6"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="boss/teleport"]
 
 [node name="AnimationTree" type="AnimationTree" parent="boss"]
 tree_root = SubResource("AnimationNodeStateMachine_tt1ny")

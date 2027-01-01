@@ -346,6 +346,7 @@ func _process(delta: float) -> void:
 					teleported = true
 					var teleport_position := get_random_vector4_for_teleport()
 					global_position = teleport_position
+					$teleport/Teleport4D.play()
 					await get_tree().create_timer(1.0).timeout
 					teleported = false
 				$".".scale = Vector4(1, 2.524, 1, 1)
